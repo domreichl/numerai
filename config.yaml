@@ -1,0 +1,12 @@
+data_version: v4.2
+data_files:
+  - features.json
+  - meta_model.parquet
+  - train_int8.parquet
+  - train_benchmark_models.parquet
+  - validation_int8.parquet
+  - validation_benchmark_models.parquet
+  - live_int8.parquet
+  - live_benchmark_models.parquet
+  - live_example_preds.csv
+feature_set: small

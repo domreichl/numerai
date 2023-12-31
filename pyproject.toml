@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "numerai"
+version = "0.1"
+description = "Models for NUMERAI Competition"
+authors = [{ name = "Dominic Reichl", email = "office@dominicreichl.com" }]
+requires-python = "==3.10.13"
+dependencies = [
+    "numerapi",
+    "numerai-tools",
+    "pyarrow",
+    "matplotlib",
+    "lightgbm",
+    "scikit-learn",
+    "cloudpickle",
+    "ipykernel",
+]
