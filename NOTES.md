@@ -4,7 +4,15 @@
 - at the end of March, decide based on earnings & learnings whether to continue or switch to Kaggle
 
 ### Ideas
+- IMPORTANT: 'id' is a unique identifier, which doesn't allow historical/time-series tracking of specific stocks
+- more features [medium, all]
+- more ensembling:
+    - over feature groups
+    - over multiple targets
+    - over model architectures (eg LGBM & DNN)
+- cluster analysis of features and target (for stratification & more ensembling options)
 - add benchmark model predictions as features? (can they be used automatically for live submissions?)
+- custom loss function for LGB/XGB that directly optimizes for CORR/MMC? (see book pp.136-139)
 - make data even coarser
     - feature value bins {0, 1&2&3, 4}
     - target value bins {0, 0.25&0.5&0.75, 1}
@@ -31,8 +39,8 @@
 - tournament metrics (over 20 days)
     - CORJ60: CORR with target_jerome_v4_60
     - CORR20V2: CORR with target_cyrus_v4_20 (main target)
-    - TC: True Contribution to the hedge fund's returns
-    - MMC: Meta Model Contribution
+    - TC: True Contribution to the hedge fund's returns [replaced by MMC on Jan 2024]
+    - MMC: Meta Model Contribution [MAIN METRIC]
     - BMC: Benchmark Model Contribution
 
 ### Data

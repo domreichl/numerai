@@ -17,4 +17,6 @@ dependencies = [
     "scikit-learn",
     "cloudpickle",
     "ipykernel",
+    "optuna",
+    "seaborn",
 ]
