@@ -1,17 +1,10 @@
-replications: 1
-look_back_window:
+n_estimators:
+  - 200
+max_depth:
   - 5
-  - 10
-  - 30
-  - 90
-layers:
-  - 2
-  - 4
-  - 6
-  - 8
-units:
-  - 128
-  - 256
-dropout_rate:
-  - 0.1
-  - 0.3
+num_leaves:
+  - 21
+learning_rate:
+  - 0.03
+colsample_bytree:
+  - 0.5
