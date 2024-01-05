@@ -1,10 +1,37 @@
 import json
 import numpy as np
 import pandas as pd
+from pathlib import Path
+
+
+def process_predictions(results_dir: Path) -> pd.DataFrame:
+    preds = pd.read_csv(
+        results_dir / "base/predictions.csv",
+        sep=";",
+        usecols=["id", "target", "prediction", "base_idx"],
+    )
+    df = (
+        preds[preds["base_idx"] == 0]
+        .rename(columns={"prediction": f"pred_0"})
+        .drop(columns="base_idx")
+    )
+    for i in range(1, preds["base_idx"].max() + 1):
+        df = pd.merge(
+            df,
+            preds[preds["base_idx"] == i]
+            .rename(columns={"prediction": f"pred_{i}"})
+            .drop(columns="base_idx"),
+            on=["id", "target"],
+            how="outer",
+        )
+    df.set_index("id", inplace=True)
+    for col in df.columns[1:]:
+        df[col].fillna(df.drop(columns=["target", col]).mean(axis=1), inplace=True)
+    return df
 
 
 def load_data(
-    data_dir: str, feature_set_size: str, era_bins: int
+    data_dir: Path, feature_set_size: str, era_bins: int
 ) -> list[pd.DataFrame]:
     with open(data_dir / "features.json") as feature_file:
         feature_metadata = json.load(feature_file)
@@ -35,15 +62,17 @@ def verify_completeness(df: pd.DataFrame) -> None:
     assert len(incomplete_eras) == 0
 
 
-def split_data(df: pd.DataFrame, eras_to_embargo: int = 4) -> tuple:
+def split_train_test(df: pd.DataFrame, eras_to_embargo: int = 4) -> tuple:
     eras = list(df["era"].unique())
     era_split = int(len(eras) * 0.8)
     train = df[df["era"].isin(eras[:era_split])]
     test = df[df["era"].isin(eras[era_split + eras_to_embargo :])]
-    feature_cols = [col for col in df.columns if col.startswith("feature")]
-    other_cols = ["id", "era", "target", "numerai_meta_model"]
-    x_train = train[feature_cols]
-    y_train = train[other_cols]
-    x_test = test[feature_cols]
-    y_test = test[other_cols]
+    x_train, y_train = split_x_y(train)
+    x_test, y_test = split_x_y(test)
     return x_train, y_train, x_test, y_test
+
+
+def split_x_y(df: pd.DataFrame) -> tuple:
+    x = df[[col for col in df.columns if col.startswith("feature")]]
+    y = df[["id", "era", "target", "numerai_meta_model"]]
+    return x, y

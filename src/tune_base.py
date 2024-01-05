@@ -4,7 +4,7 @@ import lightgbm as lgb
 from numerai_tools.scoring import numerai_corr
 
 from utils.config import Config
-from utils.preprocessing import load_data, split_data
+from utils.preprocessing import load_data, split_train_test
 
 
 cfg = Config()
@@ -15,7 +15,7 @@ dfs = load_data(cfg.data_dir, cfg.feature_set, bins)
 results_lst = []
 for i, df in enumerate(dfs[:-2]):
     print(f"\n{'*'*13}\n{'*'*5} {i} {'*'*5}\n{'*'*13}\n")
-    x_train, y_train, x_test, y_test = split_data(df)
+    x_train, y_train, x_test, y_test = split_train_test(df)
 
     def objective(trial) -> float:
         model = lgb.LGBMRegressor(
@@ -43,4 +43,4 @@ for i, df in enumerate(dfs[:-2]):
     results.sort_values("CORR", ascending=False, inplace=True)
     results_lst.append(results.assign(bin=i))
 
-pd.concat(results_lst).to_csv(cfg.results_dir / "tuning_base.csv", sep=";", index=False)
+pd.concat(results_lst).to_csv(cfg.results_dir / "base/tuning.csv", sep=";", index=False)
