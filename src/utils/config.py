@@ -10,8 +10,12 @@ class Config:
         self.results_dir = get_root_dir() / "results"
         self.data_files = [self.data_version + "/" + f for f in cfg["data_files"]]
         self.feature_set = cfg["feature_set"]
-        self.era_bins = cfg["era_bins"]
+        self.era_bins = int(cfg["era_bins"])
+        self.base_params = cfg["base_params"]
+        self.meta_params = cfg["meta_params"]
         self.tuning_params = load_yaml_file("tuning.yaml")
+        self.tuning_base_params = self.tuning_params["base_params"]
+        self.tuning_meta_params = self.tuning_params["meta_params"]
 
 
 def load_yaml_file(file_name: str) -> dict:
