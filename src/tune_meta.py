@@ -17,20 +17,23 @@ hparams = cfg.tuning_meta_params
 )
 ids_to_embargo = pd.concat([y_val["id"], y_test["id"]]).values
 preds = process_predictions(cfg.results_dir).reset_index()
-preds = preds[~preds["id"].isin(ids_to_embargo)]
-x_train = np.array(preds.drop(columns=["id", "target"]))[:, :-2]
-y_train = np.array(preds["target"])
+train = preds[~preds["id"].isin(ids_to_embargo)]
+test = preds[preds["id"].isin(y_val["id"])]
+x_train = np.array(train.drop(columns=["id", "target"]))[:, :-2]
+y_train = np.array(train["target"])
+x_test = np.array(test.drop(columns=["id", "target"]))[:, :-2]
 
 
 def objective(trial) -> tuple[float]:
     hparams = {
         "units": trial.suggest_int("units", 32, 1024),
-        "layers": trial.suggest_int("units", 1, 10),
+        "layers": trial.suggest_int("layers", 1, 10),
         "dropout_rate": trial.suggest_float("dropout_rate", 0.0, 0.5),
     }
     model = train_model(x_train, y_train, hparams)
     print(model.summary())
-    y_val["prediction"] = model.predict(x_val)
+    y_val["prediction"] = np.squeeze(model.predict(x_test))
+    print(y_val["prediction"])
     per_era_corr = y_val.groupby("era").apply(
         lambda x: numerai_corr(x[["prediction"]], x["target"])
     )
