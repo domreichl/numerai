@@ -1,4 +1,5 @@
 import optuna
+import numpy as np
 import pandas as pd
 import lightgbm as lgb
 from numerai_tools.scoring import numerai_corr
@@ -10,7 +11,8 @@ from utils.preprocessing import load_data, split_train_test
 cfg = Config()
 bins = cfg.era_bins
 hparams = cfg.tuning_base_params
-dfs = load_data(cfg.data_dir, cfg.feature_set, bins)
+df = load_data("full", cfg.data_dir, cfg.feature_set)
+dfs = np.array_split(df, bins)
 
 results_lst = []
 for i, df in enumerate(dfs[:-2]):

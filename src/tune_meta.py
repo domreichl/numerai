@@ -13,10 +13,13 @@ bins = cfg.era_bins
 hparams = cfg.tuning_meta_params
 
 (x_val, y_val), (x_test, y_test) = map(
-    split_x_y, load_data(cfg.data_dir, cfg.feature_set, bins)[-2:]
+    split_x_y,
+    np.array_split(load_data("full", cfg.data_dir, cfg.feature_set), bins)[-2:],
 )
 ids_to_embargo = pd.concat([y_val["id"], y_test["id"]]).values
-preds = process_predictions(cfg.results_dir).reset_index()
+preds = process_predictions(
+    cfg.results_dir / "base_medium/predictions.csv"
+).reset_index()
 train = preds[~preds["id"].isin(ids_to_embargo)]
 test = preds[preds["id"].isin(y_val["id"])]
 x_train = np.array(train.drop(columns=["id", "target"]))[:, :-2]

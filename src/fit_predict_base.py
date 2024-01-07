@@ -18,7 +18,7 @@ for i, df_train in enumerate(dfs):
     x_train, y_train = split_x_y(df_train)
     model = lgb.LGBMRegressor(**cfg.base_params, force_row_wise=True)
     model.fit(x_train, y_train["target"])
-    model.booster_.save_model(cfg.results_dir / f"base/lgb{i}.txt")
+    model.booster_.save_model(cfg.results_dir / f"base_{cfg.feature_set}/lgb{i}.txt")
     for j, df_test in enumerate(dfs):
         if j == i:
             continue  # don't predict on training data
@@ -29,5 +29,5 @@ for i, df_train in enumerate(dfs):
         results.append(y_test)
 
 pd.concat(results).to_csv(
-    cfg.results_dir / "base/predictions.csv", sep=";", index=False
+    cfg.results_dir / f"base_{cfg.feature_set}/predictions.csv", sep=";", index=False
 )

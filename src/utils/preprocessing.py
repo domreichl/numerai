@@ -4,11 +4,9 @@ import pandas as pd
 from pathlib import Path
 
 
-def process_predictions(results_dir: Path) -> pd.DataFrame:
+def process_predictions(csv_path: Path) -> pd.DataFrame:
     preds = pd.read_csv(
-        results_dir / "base/predictions.csv",
-        sep=";",
-        usecols=["id", "target", "prediction", "base_idx"],
+        csv_path, sep=";", usecols=["id", "target", "prediction", "base_idx"]
     )
     df = (
         preds[preds["base_idx"] == 0]
