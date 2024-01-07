@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import lightgbm as lgb
 
@@ -8,13 +9,14 @@ from utils.preprocessing import load_data, split_x_y
 cfg = Config()
 bins = cfg.era_bins
 hparams = cfg.base_params
-dfs = load_data(cfg.data_dir, cfg.feature_set, bins)
+df = load_data("full", cfg.data_dir, cfg.feature_set)
+dfs = np.array_split(df, bins)
 
 results = []
 for i, df_train in enumerate(dfs):
     print(f"\n{'*'*13}\n{'*'*5} {i} {'*'*5}\n{'*'*13}\n")
     x_train, y_train = split_x_y(df_train)
-    model = lgb.LGBMRegressor(**cfg.base_params)
+    model = lgb.LGBMRegressor(**cfg.base_params, force_row_wise=True)
     model.fit(x_train, y_train["target"])
     model.booster_.save_model(cfg.results_dir / f"base/lgb{i}.txt")
     for j, df_test in enumerate(dfs):

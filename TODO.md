@@ -1,5 +1,7 @@
 ### Next Steps
-0. validation strategy:
+0. retune base models on 'medium' features
+    - QUESTION: (why) do base models get worse on every era bin? --> analyze prediction stddev & performance between bin/models
+1. validation strategy:
     - [x] adversarial validation: first 40% eras vs. last 40% eras -> ROC-AUC = 0.79 -> the time component between eras is not negibible!
     - [x] phase 1: tune 8 base models (boosters) [train/test per bin] --> tune_base.py
     - [x] phase 2: train 10 base models (boosters) with final hparams [full bin data without train-test-split] --> fit_predict_base.py
@@ -8,10 +10,8 @@
     - [ ] phase 4: train stacking model (DNN) with final hparams on 9 bins
     - [ ] phase 5: evaluation on 10th bin (CORR & MMC): avg&max over 9 boosters vs. stacking model vs. predict.pkl vs. validation_benchmark_models.parquet
     - [ ] phase 6: train stacking model (DNN) with final hparams on 10 bins/boosters -> live predictions
--- CURRENT PROBLEM: base models predict all around 0.5 -> meta model doesn't learn (no loss decrease) -> final predictions all the same: 0.4999217 -> stddev(pred)=0 -> error with CORR metric
-    --> check predictions of predict.pkl --> are they more variable --> if so, why aren't my base model predictions???
-1. code base with a first model, metric, and predictions
+--- IDEA: bin base model predicions into [0, 0.25, 0.5, 0.75, 1.]
+2. code base with a first model, metric, and predictions
     - fix in 'load_data': df = np.array_split(df, era_bins) --> don't split across 'id', but across 'era'
-2. numerai_corr as loss for StackingNet
-2. extend & generalize code base
-3. proper train/val/test data splits
+3. numerai_corr as loss for StackingNet
+4. refactor, extend, and generalize the project code

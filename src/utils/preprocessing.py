@@ -31,26 +31,33 @@ def process_predictions(results_dir: Path) -> pd.DataFrame:
 
 
 def load_data(
-    data_dir: Path, feature_set_size: str, era_bins: int
+    set_type: str, data_dir: Path, feature_set_size: str
 ) -> list[pd.DataFrame]:
     with open(data_dir / "features.json") as feature_file:
         feature_metadata = json.load(feature_file)
     feature_set = feature_metadata["feature_sets"][feature_set_size]
     columns = ["era", "target", "data_type"] + feature_set
-    df = pd.concat(
-        [
-            pd.read_parquet(data_dir / fn, columns=columns)
-            for fn in ["train_int8.parquet", "validation_int8.parquet"]
-        ]
-    )
-    df = df[df["data_type"] != "test"]  # test targets are NaNs
-    del df["data_type"]
-    verify_completeness(df)
-    df = df.join(
-        pd.read_parquet(data_dir / "meta_model.parquet")["numerai_meta_model"]
-    ).reset_index()
-    df = np.array_split(df, era_bins)
-    return df
+    match set_type:
+        case "full":
+            df = pd.concat(
+                [
+                    pd.read_parquet(data_dir / fn, columns=columns)
+                    for fn in ["train_int8.parquet", "validation_int8.parquet"]
+                ]
+            )
+            df = df[df["data_type"] != "test"]  # test targets are NaNs
+            verify_completeness(df)
+            df = df.join(
+                pd.read_parquet(data_dir / "meta_model.parquet")["numerai_meta_model"]
+            ).reset_index()
+        case "test":
+            df = pd.read_parquet(data_dir / "validation_int8.parquet", columns=columns)
+            df = df[df["data_type"] == "test"]
+            del df["target"]  # test targets are NaNs
+        case "live":
+            df = pd.read_parquet(data_dir / "live_int8.parquet", columns=columns)
+            df.drop(columns=["era", "target"], inplace=True)
+    return df.drop(columns=["data_type"])
 
 
 def verify_completeness(df: pd.DataFrame) -> None:

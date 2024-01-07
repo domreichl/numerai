@@ -5,7 +5,7 @@
 
 ### Ideas
 - IMPORTANT: 'id' is a unique identifier, which doesn't allow historical/time-series tracking of specific stocks
-- more features [medium, all]
+- use 'all' features -> train first-order models per feature group --> train second-order model over first-order model predictions
 - more ensembling:
     - over feature groups
     - over multiple targets

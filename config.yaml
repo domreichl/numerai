@@ -9,7 +9,7 @@ data_files:
   - live_int8.parquet
   - live_benchmark_models.parquet
   - live_example_preds.csv
-feature_set: small
+feature_set: medium
 era_bins: 10
 base_params:
   n_estimators: 200
@@ -18,3 +18,6 @@ base_params:
   learning_rate: 0.03
   colsample_bytree: 0.5
 meta_params:
+  units: 32
+  layers: 2
+  dropout_rate: 0.1
