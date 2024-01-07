@@ -25,17 +25,20 @@ for i in range(cfg.era_bins - 2):
         else:
             metrics[k].append(v)
 
+models.append("lgb_mean")
+for k, v in metrics.items():
+    metrics[k].append(np.mean(v))
+
 models.append("hello_numerai")
 results = evaluate_model(
     x_val, y_val, cfg.results_dir / f"models/{cfg.feature_set}.pkl"
 )
 for k, v in results.items():
     metrics[k].append(v)
-
 df = pd.DataFrame(metrics).assign(Model=models)
 print(df)
 
-fig, axs = plt.subplots(3, 1)
+fig, axs = plt.subplots(len(metrics), 1)
 fig.set_figheight(10)
 fig.set_figwidth(20)
 for i, metric in enumerate(metrics.keys()):

@@ -1,6 +1,7 @@
 ### Next Steps
 0. retune base models on 'medium' features
-    - QUESTION: (why) do base models get worse on every era bin? --> analyze prediction stddev & performance between bin/models
+    - understand the evaluation metrics properly & in detail!!
+    - QUESTION: (why) do base models get worse on every era bin?
 1. validation strategy:
     - [x] adversarial validation: first 40% eras vs. last 40% eras -> ROC-AUC = 0.79 -> the time component between eras is not negibible!
     - [x] phase 1: tune 8 base models (boosters) [train/test per bin] --> tune_base.py
@@ -15,3 +16,5 @@
     - fix in 'load_data': df = np.array_split(df, era_bins) --> don't split across 'id', but across 'era'
 3. numerai_corr as loss for StackingNet
 4. refactor, extend, and generalize the project code
+5. refinements:
+    - try reducing the number of era_bins
