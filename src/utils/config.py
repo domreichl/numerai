@@ -7,9 +7,10 @@ class Config:
         cfg = load_yaml_file("config.yaml")
         self.data_version = cfg["data_version"]
         self.data_dir = get_root_dir() / self.data_version
-        self.results_dir = get_root_dir() / "results"
         self.data_files = [self.data_version + "/" + f for f in cfg["data_files"]]
-        self.feature_set = cfg["feature_set"]
+        self.results_dir = get_root_dir() / "results"
+        self.eval_file_path = self.results_dir / "evaluation.csv"
+        self.features = cfg["features"]
         self.era_bins = int(cfg["era_bins"])
         self.base_params = cfg["base_params"]
         self.meta_params = cfg["meta_params"]

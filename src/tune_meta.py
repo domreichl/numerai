@@ -5,26 +5,28 @@ from numerai_tools.scoring import numerai_corr, correlation_contribution
 
 from utils.config import Config
 from utils.models import train_model
-from utils.preprocessing import load_data, split_x_y, process_predictions
+from utils.preprocessing import (
+    load_data,
+    split_df_into_bins,
+    split_x_y,
+    process_predictions,
+)
 
 
 cfg = Config()
 bins = cfg.era_bins
 hparams = cfg.tuning_meta_params
 
-(x_val, y_val), (x_test, y_test) = map(
-    split_x_y,
-    np.array_split(load_data("full", cfg.data_dir, cfg.feature_set), bins)[-2:],
-)
-ids_to_embargo = pd.concat([y_val["id"], y_test["id"]]).values
-preds = process_predictions(
-    cfg.results_dir / "base_medium/predictions.csv"
-).reset_index()
+_, y_test = split_x_y(load_data("test", cfg.data_dir, cfg.features), bins)
+preds = process_predictions(cfg.results_dir / "base/predictions.csv").reset_index()
+
+### TODO: continue here: find a good validation strategy for the stacking model (without relying on base model predictions for the test set)
+
 train = preds[~preds["id"].isin(ids_to_embargo)]
 test = preds[preds["id"].isin(y_val["id"])]
-x_train = np.array(train.drop(columns=["id", "target"]))[:, :-2]
+x_train = np.array(train.drop(columns=["id", "target"]))
 y_train = np.array(train["target"])
-x_test = np.array(test.drop(columns=["id", "target"]))[:, :-2]
+x_test = np.array(test.drop(columns=["id", "target"]))
 
 
 def objective(trial) -> tuple[float]:

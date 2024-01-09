@@ -10,7 +10,7 @@ cfg = Config()
 
 with open(cfg.data_dir / "features.json") as feature_file:
     feature_metadata = json.load(feature_file)
-feature_set = feature_metadata["feature_sets"][cfg.feature_set]
+feature_set = feature_metadata["feature_sets"][cfg.features]
 columns = ["era", "data_type", "target"] + feature_set
 
 train = pd.read_parquet(cfg.data_dir / "train_int8.parquet", columns=columns)

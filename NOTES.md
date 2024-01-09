@@ -3,20 +3,6 @@
 - 2h per day until 2024/03/31
 - at the end of March, decide based on earnings & learnings whether to continue or switch to Kaggle
 
-### Ideas
-- IMPORTANT: 'id' is a unique identifier, which doesn't allow historical/time-series tracking of specific stocks
-- use 'all' features -> train first-order models per feature group --> train second-order model over first-order model predictions
-- more ensembling:
-    - over feature groups
-    - over multiple targets
-    - over model architectures (eg LGBM & DNN)
-- cluster analysis of features and target (for stratification & more ensembling options)
-- add benchmark model predictions as features? (can they be used automatically for live submissions?)
-- custom loss function for LGB/XGB that directly optimizes for CORR/MMC? (see book pp.136-139)
-- make data even coarser
-    - feature value bins {0, 1&2&3, 4}
-    - target value bins {0, 0.25&0.5&0.75, 1}
-
 ### Tournament
 - task: predict target values 20 days into the future
 - every Tue-Sat: release of new live features -> submit new live predictions
@@ -55,7 +41,7 @@
         - live_benchmark_models.parquet
         - validation_benchmark_models.parquet
         - train_benchmark_models.parquet
-- id: stock identifier
+- id: stock identifier (it's a unique identifier, which doesn't allow historical/time-series tracking of specific stocks)
 - era: date, weekly (1 era = 5 days)
 - features: quantitative attributes of each stock
     - 3 size groups: small, medium, all

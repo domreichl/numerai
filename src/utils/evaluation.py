@@ -6,11 +6,7 @@ from numerai_tools.scoring import numerai_corr, correlation_contribution
 import lightgbm as lgb
 
 
-def evaluate_model(x: pd.DataFrame, y: pd.DataFrame, model_path: Path) -> dict:
-    if str(model_path).endswith(".txt"):
-        y["prediction"] = predict_txt_model(x, model_path)["prediction"]
-    elif str(model_path).endswith(".pkl"):
-        y["prediction"] = predict_pkl_model(x, model_path)["prediction"]
+def evaluate_predictions(y: pd.DataFrame) -> dict:
     per_era_corr = y.groupby("era").apply(
         lambda era: numerai_corr(era[["prediction"]], era["target"])
     )
@@ -34,27 +30,33 @@ def evaluate_model(x: pd.DataFrame, y: pd.DataFrame, model_path: Path) -> dict:
         .iloc[0]
     )
     return {
-        "PRED STD": float(y["prediction"].std()),
-        "CORR MEAN": float(corr_mean),
-        "CORR STD": float(corr_std),
-        "CORR SHARPE": float(corr_mean / corr_std),
-        "CORR MAX DRAWDOWN": float(corr_max_drawdown),
-        "MMC MEAN": float(mmc_mean),
-        "MMC STD": float(mmc_std),
-        "MMC SHARPE": float(mmc_mean / mmc_std),
-        "MMC MAX DRAWDOWN": float(mmc_max_drawdown),
+        "pred_std": float(y["prediction"].std()),
+        "corr_mean": float(corr_mean),
+        "corr_std": float(corr_std),
+        "corr_sharpe": float(corr_mean / corr_std),
+        "corr_max_drawdown": float(corr_max_drawdown),
+        "mmc_mean": float(mmc_mean),
+        "mmc_std": float(mmc_std),
+        "mmc_sharpe": float(mmc_mean / mmc_std),
+        "mmc_max_drawdown": float(mmc_max_drawdown),
     }
 
 
-def predict_txt_model(features: pd.DataFrame, model_path: Path) -> pd.DataFrame:
-    model = lgb.Booster(model_file=model_path)
-    predictions = model.predict(features)
-    predictions = pd.Series(predictions, index=features.index)
-    return predictions.to_frame("prediction")
+def ensemble_predictions(predictions: list, y: pd.DataFrame) -> pd.Series:
+    df = y.join(pd.DataFrame({i: pr for i, pr in enumerate(predictions)}))
+    return df.groupby("era")[list(range(len(predictions)))].rank(pct=True).mean(axis=1)
 
 
-def predict_pkl_model(features: pd.DataFrame, model_path: Path) -> pd.DataFrame:
-    with open(model_path, "rb") as file:
-        predict_fn = cloudpickle.load(file)
-    predictions = predict_fn(features)
+def generate_predictions(features: pd.DataFrame, model_path: Path) -> pd.Series:
+    if str(model_path).endswith(".txt"):
+        model = lgb.Booster(model_file=model_path)
+        predictions = pd.Series(model.predict(features), index=features.index)
+    elif str(model_path).endswith(".pkl"):
+        with open(model_path, "rb") as file:
+            predict_fn = cloudpickle.load(file)
+        predictions = predict_fn(features)
     return predictions
+
+
+def create_submission(features: pd.DataFrame, model_path: Path) -> pd.DataFrame:
+    return generate_predictions(features, model_path).to_frame("prediction")

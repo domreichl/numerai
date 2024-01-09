@@ -1,46 +1,28 @@
-import numpy as np
 import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
 
 from utils.config import Config
-from utils.evaluation import evaluate_model
+from utils.evaluation import (
+    generate_predictions,
+    ensemble_predictions,
+    evaluate_predictions,
+)
 from utils.preprocessing import load_data, split_x_y
 
 
 cfg = Config()
-x_val, y_val = split_x_y(
-    np.array_split(load_data("full", cfg.data_dir, cfg.feature_set), cfg.era_bins)[-2]
+x_test, y_test = split_x_y(load_data("test", cfg.data_dir, cfg.features))
+
+predictions = [
+    generate_predictions(x_test, cfg.results_dir / f"base/lgb{i}.txt")
+    for i in range(cfg.era_bins - 1)
+]
+y_test["prediction"] = ensemble_predictions(predictions, y_test)
+metrics = evaluate_predictions(y_test)
+df = pd.DataFrame(metrics, index=[0]).assign(
+    model="BaseEnsemblePctRank", features=cfg.features, era_bins=cfg.era_bins
 )
-models, metrics = list(), dict()
-
-for i in range(cfg.era_bins - 2):
-    models.append(f"lgb{i}")
-    results = evaluate_model(
-        x_val, y_val, cfg.results_dir / f"base_{cfg.feature_set}/lgb{i}.txt"
-    )
-    for k, v in results.items():
-        if i == 0:
-            metrics[k] = [v]
-        else:
-            metrics[k].append(v)
-
-models.append("lgb_mean")
-for k, v in metrics.items():
-    metrics[k].append(np.mean(v))
-
-models.append("hello_numerai")
-results = evaluate_model(
-    x_val, y_val, cfg.results_dir / f"models/{cfg.feature_set}.pkl"
-)
-for k, v in results.items():
-    metrics[k].append(v)
-df = pd.DataFrame(metrics).assign(Model=models)
 print(df)
 
-fig, axs = plt.subplots(len(metrics), 1)
-fig.set_figheight(10)
-fig.set_figwidth(20)
-for i, metric in enumerate(metrics.keys()):
-    sns.barplot(x="Model", y=metric, data=df, ax=axs[i])
-plt.show()
+if cfg.eval_file_path.exists():
+    df = pd.concat([pd.read_csv(cfg.eval_file_path), df])
+df.to_csv(cfg.eval_file_path, index=False)

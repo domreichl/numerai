@@ -5,9 +5,12 @@ from pathlib import Path
 
 
 def process_predictions(csv_path: Path) -> pd.DataFrame:
+    # load predictions
     preds = pd.read_csv(
-        csv_path, sep=";", usecols=["id", "target", "prediction", "base_idx"]
+        csv_path, sep=";", usecols=["id", "era", "target", "prediction", "base_idx"]
     )
+
+    # create a prediction column per base_idx
     df = (
         preds[preds["base_idx"] == 0]
         .rename(columns={"prediction": f"pred_0"})
@@ -19,36 +22,36 @@ def process_predictions(csv_path: Path) -> pd.DataFrame:
             preds[preds["base_idx"] == i]
             .rename(columns={"prediction": f"pred_{i}"})
             .drop(columns="base_idx"),
-            on=["id", "target"],
+            on=["id", "era", "target"],
             how="outer",
         )
     df.set_index("id", inplace=True)
-    for col in df.columns[1:]:
-        df[col].fillna(df.drop(columns=["target", col]).mean(axis=1), inplace=True)
+
+    # impute means for missing predictions (train eras of base model)
+    pred_cols = [col for col in df.columns if col.startswith("pred")]
+    for col in pred_cols:
+        df[col].fillna(df[pred_cols].drop(columns=[col]).mean(axis=1), inplace=True)
+
+    # rank predictions to increase variance
+    # TODO: try whether it makes a difference if there's no grouping by era
+    df = df.groupby("era")[pred_cols].rank(pct=True).assign(target=df["target"])
+
     return df
 
 
-def load_data(
-    set_type: str, data_dir: Path, feature_set_size: str
-) -> list[pd.DataFrame]:
+def load_data(set_type: str, data_dir: Path, features: str) -> list[pd.DataFrame]:
     with open(data_dir / "features.json") as feature_file:
         feature_metadata = json.load(feature_file)
-    feature_set = feature_metadata["feature_sets"][feature_set_size]
+    feature_set = feature_metadata["feature_sets"][features]
     columns = ["era", "target", "data_type"] + feature_set
     match set_type:
-        case "full":
-            df = pd.concat(
-                [
-                    pd.read_parquet(data_dir / fn, columns=columns)
-                    for fn in ["train_int8.parquet", "validation_int8.parquet"]
-                ]
-            )
-            df = df[df["data_type"] != "test"]  # test targets are NaNs
-            verify_completeness(df)
-            df = df.join(
-                pd.read_parquet(data_dir / "meta_model.parquet")["numerai_meta_model"]
-            ).reset_index()
+        case "train":
+            df, _ = split_train_test(load_full_data(data_dir, columns))
         case "test":
+            _, df = split_train_test(load_full_data(data_dir, columns))
+        case "full":
+            df = load_full_data(data_dir, columns)
+        case "val_test":
             df = pd.read_parquet(data_dir / "validation_int8.parquet", columns=columns)
             df = df[df["data_type"] == "test"]
             del df["target"]  # test targets are NaNs
@@ -56,6 +59,21 @@ def load_data(
             df = pd.read_parquet(data_dir / "live_int8.parquet", columns=columns)
             df.drop(columns=["era", "target"], inplace=True)
     return df.drop(columns=["data_type"])
+
+
+def load_full_data(data_dir: Path, columns: list) -> pd.DataFrame:
+    df = pd.concat(
+        [
+            pd.read_parquet(data_dir / fn, columns=columns)
+            for fn in ["train_int8.parquet", "validation_int8.parquet"]
+        ]
+    )
+    df = df[df["data_type"] != "test"]  # test targets are NaNs
+    verify_completeness(df)
+    df = df.join(
+        pd.read_parquet(data_dir / "meta_model.parquet")["numerai_meta_model"]
+    ).reset_index()
+    return df
 
 
 def verify_completeness(df: pd.DataFrame) -> None:
@@ -67,14 +85,19 @@ def verify_completeness(df: pd.DataFrame) -> None:
     assert len(incomplete_eras) == 0
 
 
+def split_df_into_bins(df: pd.DataFrame, n_bins: int) -> list[pd.DataFrame]:
+    return [
+        df[df["era"].isin(era_bin)]
+        for era_bin in np.array_split(df["era"].unique(), n_bins)
+    ]
+
+
 def split_train_test(df: pd.DataFrame, eras_to_embargo: int = 4) -> tuple:
     eras = list(df["era"].unique())
-    era_split = int(len(eras) * 0.8)
-    train = df[df["era"].isin(eras[:era_split])]
-    test = df[df["era"].isin(eras[era_split + eras_to_embargo :])]
-    x_train, y_train = split_x_y(train)
-    x_test, y_test = split_x_y(test)
-    return x_train, y_train, x_test, y_test
+    split = int(len(eras) * 0.9)
+    train = df[df["era"].isin(eras[:split])]
+    test = df[df["era"].isin(eras[split + eras_to_embargo :])]
+    return train, test
 
 
 def split_x_y(df: pd.DataFrame) -> tuple:
