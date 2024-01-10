@@ -49,6 +49,6 @@ for i, df in enumerate(dfs):
     ]
     results.columns = [k for k in cfg.tuning_base_params.keys()] + ["CORR"]
     results.sort_values("CORR", ascending=False, inplace=True)
-    results_lst.append(results.assign(bin=i))
+    results_lst.append(results.assign(bin=i, era_bins=cfg.era_bins))
 
 pd.concat(results_lst).to_csv(cfg.results_dir / "tuning_base.csv", sep=";", index=False)

@@ -1,16 +1,18 @@
 ### Next Steps
 1. validation strategy:
     - [x] adversarial validation: first 40% eras vs. last 40% eras -> ROC-AUC = 0.79 -> the time component between eras is not negibible!
-    - [ ] phase 1: tune base models for era_bins = {4, 6, 8, 10}
-    - [ ] phase 2: train base models for era_bins = {4, 6, 8, 10}
-    - [ ] phase 3: evaluate RankEnsemble for 4 base model sets -> select optimum era_bins
-    - [ ] phase 4: tune StackingNet on train set predictions of top base model set
-    - [ ] phase 5: train & evaluate StackingNet -> compare performances in evaluation.csv -> select best ensembling method
-    - [ ] phase 5: evaluation on 10th bin (CORR & MMC): avg&max over 9 boosters vs. stacking model vs. predict.pkl vs. validation_benchmark_models.parquet
-    - [ ] phase 6: train everything on 'full' set -> analyze predictions -> live predictions
+    - [x] phase 1: tune base models for era_bins = {4, 6, 8, 10}
+    - [ ] phase 2: fit_predict base models for era_bins = {4, 6, 8, 10}
+    - [ ] phase 3: evaluate RankEnsemble for 4 base model sets (-> select optimum era_bins)
+            -> also evaluate after dropping the worst 1-4 bins based on tuning CORR
+    - [ ] phase 4: tune StackingNet on train set predictions of top base model set (or on 4 base model sets)
+    - [ ] phase 5: train StackingNet
+    - [ ] phase 6: test set performance evaluation: avg over base models vs. RankEnsembles vs. stacking model (on base models' new predictions) vs. predict.pkl vs. validation_benchmark_models.parquet
+    - [ ] phase 7: train everything on 'full' set -> analyze predictions -> live predictions
 2. refactor, extend, and generalize the project code
+    - add "base_params" and "meta_params" as json cells into evaluation.csv
     - build full pipeline in Kaggle notebook: get/update data > ... > export pkl model > compare pkl model predictions to live predictions > upload model on Numer.ai > stake 1 NMR
-    - build full pipeline with DVC
+    - build full pipeline with DVC? (add pyproject version to config/param)
 3. ideas:
     - numerai_corr as loss for LGB/XGB/StackingNet (see book pp.136-139)
     - understand the evaluation metrics properly & in detail!!
