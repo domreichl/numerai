@@ -7,7 +7,7 @@ from pathlib import Path
 def process_predictions(csv_path: Path) -> pd.DataFrame:
     # load predictions
     preds = pd.read_csv(
-        csv_path, sep=";", usecols=["id", "era", "target", "prediction", "base_idx"]
+        csv_path, usecols=["id", "era", "target", "prediction", "base_idx"]
     )
 
     # create a prediction column per base_idx
