@@ -9,7 +9,7 @@ from utils.preprocessing import process_predictions
 
 cfg = Config()
 
-df = process_predictions(cfg.base_model_dir / "predictions.csv", impute_missing=False)
+df = process_predictions(cfg.base_dir / "predictions.csv", impute_missing=False)
 
 corrs = [
     numerai_corr(

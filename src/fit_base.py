@@ -13,4 +13,4 @@ for i, df_train in enumerate(dfs):
     x_train, y_train = split_x_y(df_train)
     model = lgb.LGBMRegressor(**cfg.base_params, force_row_wise=True)
     model.fit(x_train, y_train["target"])
-    model.booster_.save_model(cfg.base_model_dir / f"lgb{i}.txt")
+    model.booster_.save_model(cfg.base_dir / f"lgb{i}.txt")

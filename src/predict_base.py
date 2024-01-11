@@ -10,7 +10,7 @@ cfg = Config()
 dfs = split_df_into_bins(load_data("train", cfg.data_dir, cfg.features), cfg.era_bins)
 
 for i in range(cfg.era_bins):
-    model = lgb.Booster(model_file=cfg.base_model_dir / f"lgb{i}.txt")
+    model = lgb.Booster(model_file=cfg.base_dir / f"lgb{i}.txt")
     for j, df in enumerate(dfs):
         if j == i:
             continue  # don't predict on training data
@@ -20,4 +20,4 @@ for i in range(cfg.era_bins):
         y_test["base_idx"] = i
         results.append(y_test)
 
-pd.concat(results).to_csv(cfg.base_model_dir / f"predictions.csv", index=False)
+pd.concat(results).to_csv(cfg.base_dir / f"predictions.csv", index=False)

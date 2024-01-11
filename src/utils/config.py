@@ -22,10 +22,8 @@ class Config:
 
         # OUTPUTS
         self.models_dir = get_root_dir() / "models"
-        self.base_model_dir = (
-            self.models_dir / f"base/{self.features}_{self.era_bins}bins"
-        )
-        self.base_model_dir.mkdir(parents=True, exist_ok=True)
+        self.base_dir = self.models_dir / f"base/{self.features}_{self.era_bins}bins"
+        self.base_dir.mkdir(parents=True, exist_ok=True)
         self.results_dir = get_root_dir() / "results"
         self.eval_file_path = self.results_dir / "evaluation.csv"
         self.pred_eval_file_path = self.results_dir / "prediction_evaluation.csv"
