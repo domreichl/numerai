@@ -14,6 +14,7 @@ dependencies = [
     "pyarrow",
     "matplotlib",
     "lightgbm",
+    "xgboost",
     "scikit-learn",
     "cloudpickle",
     "ipykernel",

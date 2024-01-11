@@ -4,12 +4,14 @@ import matplotlib.pyplot as plt
 from numerai_tools.scoring import numerai_corr
 
 from utils.config import Config
-from utils.preprocessing import process_predictions
+from utils.preprocessing import load_predictions, process_predictions
 
 
 cfg = Config()
 
-df = process_predictions(cfg.base_dir / "predictions.csv", impute_missing=False)
+df = process_predictions(
+    load_predictions(cfg.base_dir / "train_predictions.csv"), impute_missing=False
+)
 
 corrs = [
     numerai_corr(

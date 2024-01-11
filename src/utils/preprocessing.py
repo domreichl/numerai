@@ -4,22 +4,25 @@ import pandas as pd
 from pathlib import Path
 
 
-def process_predictions(csv_path: Path, impute_missing: bool) -> pd.DataFrame:
-    # load predictions
-    preds = pd.read_csv(
+def load_predictions(csv_path: Path) -> pd.DataFrame:
+    return pd.read_csv(
         csv_path, usecols=["id", "era", "target", "prediction", "base_idx"]
     )
 
+
+def process_predictions(
+    predictions: pd.DataFrame, impute_missing: bool
+) -> pd.DataFrame:
     # create a prediction column per base_idx
     df = (
-        preds[preds["base_idx"] == 0]
+        predictions[predictions["base_idx"] == 0]
         .rename(columns={"prediction": f"pred_0"})
         .drop(columns="base_idx")
     )
-    for i in range(1, preds["base_idx"].max() + 1):
+    for i in range(1, predictions["base_idx"].max() + 1):
         df = pd.merge(
             df,
-            preds[preds["base_idx"] == i]
+            predictions[predictions["base_idx"] == i]
             .rename(columns={"prediction": f"pred_{i}"})
             .drop(columns="base_idx"),
             on=["id", "era", "target"],
