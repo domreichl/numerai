@@ -14,6 +14,7 @@ class Config:
         # PARAMETERS
         self.features = cfg["features"]
         self.era_bins = int(cfg["era_bins"])
+        self.specification = f"{self.features}_{self.era_bins}bins"
         self.base_params = cfg["base_params"]
         self.meta_params = cfg["meta_params"]
         self.tuning_params = load_yaml_file("tuning.yaml")
@@ -22,8 +23,10 @@ class Config:
 
         # OUTPUTS
         self.models_dir = get_root_dir() / "models"
-        self.base_dir = self.models_dir / f"base/{self.features}_{self.era_bins}bins"
+        self.base_dir = self.models_dir / f"base/{self.specification}"
         self.base_dir.mkdir(parents=True, exist_ok=True)
+        self.meta_dir = self.models_dir / f"meta/{self.specification}"
+        self.meta_dir.mkdir(parents=True, exist_ok=True)
         self.results_dir = get_root_dir() / "results"
         self.eval_file_path = self.results_dir / "evaluation.csv"
         self.pred_eval_file_path = self.results_dir / "prediction_evaluation.csv"
