@@ -17,9 +17,7 @@ def objective(trial) -> float:
     # model = train_model(x_train, y_train, hparams)
     # print(model.summary())
     # model.save(cfg.models_dir / "meta")
-    test["prediction"].iloc[:] = (
-        np.argmax(np.squeeze(model.predict(x_test)), axis=-1) / 4
-    )
+    test["prediction"] = np.argmax(np.squeeze(model.predict(x_test)), axis=-1) / 4
     print(test["prediction"])
     corr = numerai_corr(test[["prediction"]], test["target"])
     return float(corr.mean())
