@@ -13,15 +13,13 @@ cfg = Config()
 x_test, y_test = split_x_y(load_data("test", cfg.data_dir, cfg.features))
 
 predictions = [
-    generate_predictions(
-        x_test, cfg.results_dir / f"base_{cfg.features}_{cfg.era_bins}bins/lgb{i}.txt"
-    )
+    generate_predictions(x_test, cfg.base_model_dir / f"lgb{i}.txt")
     for i in range(cfg.era_bins)
 ]
 y_test["prediction"] = ensemble_predictions(predictions, y_test)
 metrics = evaluate_predictions(y_test)
 df = pd.DataFrame(metrics, index=[0]).assign(
-    model="BaseEnsemblePctRank", features=cfg.features, era_bins=cfg.era_bins
+    model="BaseEnsemble", features=cfg.features, era_bins=cfg.era_bins
 )
 print(df)
 

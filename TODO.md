@@ -4,7 +4,7 @@
     - [x] phase 1: tune base models
     - [x] phase 2: fit_predict base models for era_bins = {4, 6, 8, 10}
     - [x] phase 3: evaluate RankEnsemble for 4 base model sets -> best bins: 6 & 8
-    - [ ] phase 3b: plot performance over era_bins and bins for each base model and evaluate after dropping the worst 1-4 bins based on tuning CORR
+    - [ ] phase 3b: plot performance over era_bins and bins for each base model --> evaluate RankEnsemble after dropping the worst 1-4 bins based on tuning CORR
     - [ ] phase 4: tune StackingNet on train set predictions of top base model set (or on 4 base model sets)
     - [ ] phase 5: train StackingNet
     - [ ] phase 6: test set performance evaluation: avg over base models vs. RankEnsembles vs. stacking model (on base models' new predictions) vs. predict.pkl vs. validation_benchmark_models.parquet

@@ -5,11 +5,13 @@ from pathlib import Path
 class Config:
     def __init__(self):
         cfg = load_yaml_file("config.yaml")
+
+        # DATA
         self.data_version = cfg["data_version"]
         self.data_dir = get_root_dir() / self.data_version
         self.data_files = [self.data_version + "/" + f for f in cfg["data_files"]]
-        self.results_dir = get_root_dir() / "results"
-        self.eval_file_path = self.results_dir / "evaluation.csv"
+
+        # PARAMETERS
         self.features = cfg["features"]
         self.era_bins = int(cfg["era_bins"])
         self.base_params = cfg["base_params"]
@@ -17,6 +19,16 @@ class Config:
         self.tuning_params = load_yaml_file("tuning.yaml")
         self.tuning_base_params = self.tuning_params["base_params"]
         self.tuning_meta_params = self.tuning_params["meta_params"]
+
+        # OUTPUTS
+        self.models_dir = get_root_dir() / "models"
+        self.base_model_dir = (
+            self.models_dir / f"base/{self.features}_{self.era_bins}bins"
+        )
+        self.base_model_dir.mkdir(parents=True, exist_ok=True)
+        self.results_dir = get_root_dir() / "results"
+        self.eval_file_path = self.results_dir / "evaluation.csv"
+        self.pred_eval_file_path = self.results_dir / "prediction_evaluation.csv"
 
 
 def load_yaml_file(file_name: str) -> dict:

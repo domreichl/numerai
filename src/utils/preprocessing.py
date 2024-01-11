@@ -4,7 +4,7 @@ import pandas as pd
 from pathlib import Path
 
 
-def process_predictions(csv_path: Path) -> pd.DataFrame:
+def process_predictions(csv_path: Path, impute_missing: bool) -> pd.DataFrame:
     # load predictions
     preds = pd.read_csv(
         csv_path, usecols=["id", "era", "target", "prediction", "base_idx"]
@@ -27,13 +27,13 @@ def process_predictions(csv_path: Path) -> pd.DataFrame:
         )
     df.set_index("id", inplace=True)
 
-    # impute means for missing predictions (train eras of base model)
+    # impute missing predictions (base model train eras) with means over other models' predictions
     pred_cols = [col for col in df.columns if col.startswith("pred")]
-    for col in pred_cols:
-        df[col].fillna(df[pred_cols].drop(columns=[col]).mean(axis=1), inplace=True)
+    if impute_missing:
+        for col in pred_cols:
+            df[col].fillna(df[pred_cols].drop(columns=[col]).mean(axis=1), inplace=True)
 
     # rank predictions to increase variance
-    # TODO: try whether it makes a difference if there's no grouping by era
     df = df.groupby("era")[pred_cols].rank(pct=True).assign(target=df["target"])
 
     return df
@@ -70,10 +70,12 @@ def load_full_data(data_dir: Path, columns: list) -> pd.DataFrame:
     )
     df = df[df["data_type"] != "test"]  # test targets are NaNs
     verify_completeness(df)
-    df = df.join(
-        pd.read_parquet(data_dir / "meta_model.parquet")["numerai_meta_model"]
-    ).reset_index()
+    df = df.join(load_numerai_meta_model(data_dir)).reset_index()
     return df
+
+
+def load_numerai_meta_model(data_dir: Path) -> pd.DataFrame:
+    return pd.read_parquet(data_dir / "meta_model.parquet")["numerai_meta_model"]
 
 
 def verify_completeness(df: pd.DataFrame) -> None:
