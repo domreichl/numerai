@@ -5,11 +5,9 @@
     - [x] phase 2: fit_predict base models for era_bins = {4, 6, 8, 10}
     - [x] phase 3a: evaluate RankEnsemble for 4 base model sets -> best bins: 6 & 8
     - [x] phase 3b: plot performance over era_bins and bins for each base model --> evaluate RankEnsemble after dropping the worst 1-4 bins based on tuning CORR
-    - [ ] phase 4: tune StackingNet on train set predictions of base models of bins 6 & 8
-    - [ ] phase 5: train StackingNet
-    - [ ] phase 6: test set performance evaluation: avg over base models vs. RankEnsembles vs. stacking model (on base models' new predictions) vs. predict.pkl vs. validation_benchmark_models.parquet
-    - [ ] phase 7: train everything on 'full' set -> analyze predictions -> live predictions
-2. publish BaseEnsemble & MetaEnsemble
+    - [x] phase 4: train further ensembles
+    - [ ] phase 5: train everything (base models) with era_bins=8 on 'full' set -> analyze predictions -> live predictions
+    - [ ] phase 6: publish BaseEnsemble on Numerai
 3. refactor, extend, and generalize the project code
     - add "base_params" and "meta_params" as json cells into evaluation.csv
     - build full pipeline in Kaggle notebook: get/update data > ... > export pkl model > compare pkl model predictions to live predictions > upload model on Numer.ai > stake 1 NMR

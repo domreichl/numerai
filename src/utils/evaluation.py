@@ -6,6 +6,15 @@ from numerai_tools.scoring import numerai_corr, correlation_contribution
 import lightgbm as lgb
 
 
+def compute_metrics(
+    y: pd.DataFrame, model_name: str, features: str, era_bins: int
+) -> pd.DataFrame:
+    metrics = pd.DataFrame(evaluate_predictions(y), index=[0]).assign(
+        model=model_name, features=features, era_bins=era_bins
+    )
+    return metrics
+
+
 def evaluate_predictions(y: pd.DataFrame) -> dict:
     per_era_corr = y.groupby("era").apply(
         lambda era: numerai_corr(era[["prediction"]], era["target"])
@@ -42,9 +51,26 @@ def evaluate_predictions(y: pd.DataFrame) -> dict:
     }
 
 
-def ensemble_predictions(predictions: list, y: pd.DataFrame) -> pd.Series:
-    df = y.join(pd.DataFrame({i: pr for i, pr in enumerate(predictions)}))
-    return df.groupby("era")[list(range(len(predictions)))].rank(pct=True).mean(axis=1)
+def postprocess_predictions(predictions: list, y: pd.DataFrame) -> pd.DataFrame:
+    y = y.copy().reset_index(drop=True)
+    y["prediction"] = predictions
+    y["prediction"] = y.groupby("era")["prediction"].rank(pct=True)
+    return y
+
+
+def ensemble_predictions(predictions: pd.DataFrame, y: pd.DataFrame) -> pd.DataFrame:
+    y = y.copy().reset_index(drop=True)
+    bins = list(range(predictions["base_idx"].nunique()))
+    df = y.reset_index(drop=True).join(
+        pd.DataFrame(
+            {
+                i: predictions[predictions["base_idx"] == i]["prediction"].values
+                for i in bins
+            }
+        )
+    )
+    y["prediction"] = df.groupby("era")[bins].rank(pct=True).mean(axis=1)
+    return y
 
 
 def generate_predictions(features: pd.DataFrame, model_path: Path) -> pd.Series:

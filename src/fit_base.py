@@ -1,4 +1,3 @@
-import pandas as pd
 import lightgbm as lgb
 
 from utils.config import Config
