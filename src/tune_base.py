@@ -4,12 +4,7 @@ import lightgbm as lgb
 from numerai_tools.scoring import numerai_corr
 
 from utils.config import Config
-from utils.preprocessing import (
-    load_data,
-    split_df_into_bins,
-    split_train_test,
-    split_x_y,
-)
+from utils.data import load_data, split_df_into_bins, split_train_test, split_x_y
 
 
 results_lst = []

@@ -2,7 +2,7 @@ import pandas as pd
 import lightgbm as lgb
 
 from utils.config import Config
-from utils.preprocessing import load_data, split_df_into_bins, split_x_y
+from utils.data import load_data, split_df_into_bins, split_x_y
 
 
 results_train, results_test = [], []

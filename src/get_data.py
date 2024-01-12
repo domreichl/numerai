@@ -1,10 +1,5 @@
-from numerapi import NumerAPI
-
 from utils.config import Config
+from utils.data import download_data
 
 
-cfg = Config()
-napi = NumerAPI()
-
-for file in cfg.data_files:
-    napi.download_dataset(file)
+download_data(Config().data_files)
