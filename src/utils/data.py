@@ -14,20 +14,19 @@ def download_data(data_files: list) -> None:
 def load_data(set_type: str, data_dir: Path, features: str) -> list[pd.DataFrame]:
     feature_set = get_feature_set(data_dir, features)
     columns = ["era", "target", "data_type"] + feature_set
-    match set_type:
-        case "train":
-            df, _ = split_train_test(load_full_data(data_dir, columns))
-        case "test":
-            _, df = split_train_test(load_full_data(data_dir, columns))
-        case "full":
-            df = load_full_data(data_dir, columns)
-        case "val_test":
-            df = pd.read_parquet(data_dir / "validation_int8.parquet", columns=columns)
-            df = df[df["data_type"] == "test"]
-            del df["target"]  # test targets are NaNs
-        case "live":
-            df = pd.read_parquet(data_dir / "live_int8.parquet", columns=columns)
-            df.drop(columns=["era", "target"], inplace=True)
+    if set_type == "train":
+        df, _ = split_train_test(load_full_data(data_dir, columns))
+    elif set_type == "test":
+        _, df = split_train_test(load_full_data(data_dir, columns))
+    elif set_type == "full":
+        df = load_full_data(data_dir, columns)
+    elif set_type == "val_test":
+        df = pd.read_parquet(data_dir / "validation_int8.parquet", columns=columns)
+        df = df[df["data_type"] == "test"]
+        del df["target"]  # test targets are NaNs
+    elif set_type == "live":
+        df = pd.read_parquet(data_dir / "live_int8.parquet", columns=columns)
+        df.drop(columns=["era", "target"], inplace=True)
     return df.drop(columns=["data_type"])
 
 
