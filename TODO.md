@@ -6,7 +6,7 @@
     - [x] phase 3a: evaluate RankEnsemble for 4 base model sets -> best bins: 6 & 8
     - [x] phase 3b: plot performance over era_bins and bins for each base model --> evaluate RankEnsemble after dropping the worst 1-4 bins based on tuning CORR
     - [x] phase 4: train further ensembles
-    - [ ] phase 5: train everything (base models) with era_bins=8 on 'full' set -> analyze predictions -> live predictions
+    - [ ] phase 5: train everything (base models) with era_bins=6 on 'full' set -> analyze predictions -> live predictions
     - [ ] phase 6: publish BaseEnsemble on Numerai
 3. refactor, extend, and generalize the project code
     - add "base_params" and "meta_params" as json cells into evaluation.csv
