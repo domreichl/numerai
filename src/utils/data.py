@@ -12,9 +12,7 @@ def download_data(data_files: list) -> None:
 
 
 def load_data(set_type: str, data_dir: Path, features: str) -> list[pd.DataFrame]:
-    with open(data_dir / "features.json") as feature_file:
-        feature_metadata = json.load(feature_file)
-    feature_set = feature_metadata["feature_sets"][features]
+    feature_set = get_feature_set(data_dir, features)
     columns = ["era", "target", "data_type"] + feature_set
     match set_type:
         case "train":
@@ -31,6 +29,13 @@ def load_data(set_type: str, data_dir: Path, features: str) -> list[pd.DataFrame
             df = pd.read_parquet(data_dir / "live_int8.parquet", columns=columns)
             df.drop(columns=["era", "target"], inplace=True)
     return df.drop(columns=["data_type"])
+
+
+def get_feature_set(data_dir: Path, features: str) -> list:
+    with open(data_dir / "features.json") as feature_file:
+        feature_metadata = json.load(feature_file)
+    feature_set = feature_metadata["feature_sets"][features]
+    return feature_set
 
 
 def load_full_data(data_dir: Path, columns: list) -> pd.DataFrame:

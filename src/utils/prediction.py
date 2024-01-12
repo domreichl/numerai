@@ -117,7 +117,3 @@ def generate_predictions(features: pd.DataFrame, model_path: Path) -> pd.Series:
             predict_fn = cloudpickle.load(file)
         predictions = predict_fn(features)
     return predictions
-
-
-def create_submission(features: pd.DataFrame, model_path: Path) -> pd.DataFrame:
-    return generate_predictions(features, model_path).to_frame("prediction")

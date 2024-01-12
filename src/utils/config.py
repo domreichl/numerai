@@ -1,4 +1,5 @@
 import yaml
+import datetime as dt
 from pathlib import Path
 
 
@@ -30,6 +31,11 @@ class Config:
         self.results_dir = get_root_dir() / "results"
         self.eval_file_path = self.results_dir / "evaluation.csv"
         self.pred_eval_file_path = self.results_dir / "prediction_evaluation.csv"
+        self.prod_dir = (
+            self.models_dir
+            / "prod"
+            / "".join(str(dt.datetime.today().date()).split("-"))
+        )
 
 
 def load_yaml_file(file_name: str) -> dict:
