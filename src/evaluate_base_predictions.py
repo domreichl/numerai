@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 from numerai_tools.scoring import numerai_corr
 
 from utils.config import Config
-from utils.predictions import load_predictions, process_predictions
+from utils.prediction import load_predictions, process_predictions
 
 
 cfg = Config()

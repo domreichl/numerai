@@ -4,7 +4,7 @@ from numerai_tools.scoring import numerai_corr
 
 from utils.config import Config
 from utils.models import train_model
-from utils.predictions import load_predictions, process_predictions
+from utils.prediction import load_predictions, process_predictions
 
 
 def objective(trial) -> float:

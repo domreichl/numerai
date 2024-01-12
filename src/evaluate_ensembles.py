@@ -3,12 +3,13 @@ import pandas as pd
 
 from utils.config import Config
 from utils.data import load_data, split_x_y
-from utils.evaluation import (
+from utils.prediction import (
+    load_predictions,
+    process_predictions,
     ensemble_predictions,
     postprocess_predictions,
-    compute_metrics,
+    evaluate_predictions,
 )
-from utils.predictions import load_predictions, process_predictions
 
 
 cfg = Config()
@@ -26,7 +27,7 @@ y_xgb = postprocess_predictions(
 
 results = pd.concat(
     [
-        compute_metrics(y, name, cfg.features, cfg.era_bins)
+        evaluate_predictions(y, name, cfg.features, cfg.era_bins)
         for y, name in zip(
             [y_base, y_linear, y_xgb], ["BaseEnsemble", "LinearEnsemble", "XGBEnsemble"]
         )

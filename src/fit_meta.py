@@ -4,7 +4,7 @@ from sklearn.linear_model import LinearRegression
 from xgboost import XGBRegressor
 
 from utils.config import Config
-from utils.predictions import load_predictions, process_predictions
+from utils.prediction import load_predictions, process_predictions
 
 
 cfg = Config()
