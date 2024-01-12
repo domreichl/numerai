@@ -69,16 +69,17 @@ def evaluate_predictions(
         .iloc[0]
     )
     metrics = {
-        "pred_std": float(y["prediction"].std()),
-        "corr_mean": float(corr_mean),
-        "corr_std": float(corr_std),
-        "corr_sharpe": float(corr_mean / corr_std),
-        "corr_max_drawdown": float(corr_max_drawdown),
-        "mmc_mean": float(mmc_mean),
-        "mmc_std": float(mmc_std),
-        "mmc_sharpe": float(mmc_mean / mmc_std),
-        "mmc_max_drawdown": float(mmc_max_drawdown),
+        "pred_std": y["prediction"].std(),
+        "corr_mean": corr_mean,
+        "corr_std": corr_std,
+        "corr_sharpe": corr_mean / corr_std,
+        "corr_max_drawdown": corr_max_drawdown,
+        "mmc_mean": mmc_mean,
+        "mmc_std": mmc_std,
+        "mmc_sharpe": mmc_mean / mmc_std,
+        "mmc_max_drawdown": mmc_max_drawdown,
     }
+    metrics = {k: round(float(v), 5) for k, v in metrics.items()}
     metrics = pd.DataFrame(metrics, index=[0]).assign(
         model=model_name, features=features, era_bins=era_bins
     )
