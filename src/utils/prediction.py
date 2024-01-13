@@ -43,9 +43,7 @@ def process_predictions(
     return df
 
 
-def evaluate_predictions(
-    y: pd.DataFrame, model_name: str, features: str, era_bins: int
-) -> pd.DataFrame:
+def evaluate_predictions(y: pd.DataFrame) -> pd.DataFrame:
     per_era_corr = y.groupby("era").apply(
         lambda era: numerai_corr(era[["prediction"]], era["target"])
     )
@@ -79,9 +77,8 @@ def evaluate_predictions(
         "mmc_sharpe": mmc_mean / mmc_std,
         "mmc_max_drawdown": mmc_max_drawdown,
     }
-    metrics = {k: round(float(v), 5) for k, v in metrics.items()}
-    metrics = pd.DataFrame(metrics, index=[0]).assign(
-        model=model_name, features=features, era_bins=era_bins
+    metrics = pd.DataFrame(
+        {k: round(float(v), 5) for k, v in metrics.items()}, index=[0]
     )
     return metrics
 

@@ -27,12 +27,12 @@ y_xgb = postprocess_predictions(
 
 results = pd.concat(
     [
-        evaluate_predictions(y, name, cfg.features, cfg.era_bins)
+        evaluate_predictions(y).assign(model=name)
         for y, name in zip(
             [y_base, y_linear, y_xgb], ["BaseEnsemble", "LinearEnsemble", "XGBEnsemble"]
         )
     ]
-)
+).assign(features=cfg.features, era_bins=cfg.era_bins, data_version=cfg.data_version)
 
 if cfg.eval_file_path.exists():
     results = pd.concat([pd.read_csv(cfg.eval_file_path), results])

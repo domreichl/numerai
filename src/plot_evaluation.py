@@ -8,7 +8,9 @@ from utils.config import Config
 cfg = Config()
 
 df = pd.read_csv(cfg.eval_file_path)
-df.index = df["model"] + "_" + df["era_bins"].astype(str) + "bins"
+df.index = (
+    df["model"] + "_" + df["era_bins"].astype(str) + "bins" + "_" + df["data_version"]
+)
 df.index.name = "Model"
 df.drop(columns=["model", "features", "era_bins", "pred_std"], inplace=True)
 df = pd.concat(
