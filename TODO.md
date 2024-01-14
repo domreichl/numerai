@@ -2,11 +2,10 @@
 1. target ensemble
     - with "manual" weights: duplicating prediction columns N-M times for important targets
         - M for the main target (cyrus)
-        - N+ for those targets mentioned in articles & tutorials (teager, jerome, etc.)
+        - N+ for those targets mentioned in articles & tutorials (teager, jerome, ralph)
 2. refactor, extend, and generalize the project code
     - add "base_params" and "meta_params" as json cells into dataframe for evaluation.csv
-3. read all bookmarked webpages
-4. ideas:
+3. ideas:
     - numerai_corr as loss for LGB/XGB/StackingNet (see book pp.136-139)
     - understand the evaluation metrics properly & in detail!!
     - live_benchmark_models.parquet can be incorporated into uploaded models
