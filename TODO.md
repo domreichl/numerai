@@ -7,7 +7,6 @@
     - add "base_params" and "meta_params" as json cells into dataframe for evaluation.csv
 3. ideas:
     - numerai_corr as loss for LGB/XGB/StackingNet (see book pp.136-139)
-    - understand the evaluation metrics properly & in detail!!
     - live_benchmark_models.parquet can be incorporated into uploaded models
         - v4.3 introduced support for passing in live_benchmark_models to the predict function
         - this means, I can use benchmark predictions (train & validation) as additional features
