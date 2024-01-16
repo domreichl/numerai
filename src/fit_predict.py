@@ -2,13 +2,21 @@ import pandas as pd
 import lightgbm as lgb
 
 from utils.config import Config
-from utils.data import load_data, split_df_into_bins, split_x_y
+from utils.data import (
+    get_feature_set,
+    load_train_data,
+    load_test_data,
+    split_df_into_bins,
+    split_x_y,
+)
 
 
 y_pred = []
 cfg = Config()
-dfs = split_df_into_bins(load_data("train", cfg.data_dir, cfg.features), cfg.era_bins)
-x_test, y_test = split_x_y(load_data("test", cfg.data_dir, cfg.features))
+features = get_feature_set(cfg.data_dir, cfg.features)
+targets = ["target"]
+dfs = split_df_into_bins(load_train_data(cfg.data_dir, features, targets), cfg.era_bins)
+x_test, y_test = split_x_y(load_test_data(cfg.data_dir, features, targets))
 for i, df_train in enumerate(dfs):
     print(f"\n{'*'*13}\n{'*'*5} {i} {'*'*5}\n{'*'*13}\n")
     x_train, y_train = split_x_y(df_train)

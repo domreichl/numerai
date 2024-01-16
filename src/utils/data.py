@@ -11,40 +11,40 @@ def download_data(data_files: list) -> None:
         napi.download_dataset(file)
 
 
-def load_data(set_type: str, data_dir: Path, features: str) -> list[pd.DataFrame]:
-    feature_set = get_feature_set(data_dir, features)
-    columns = ["era", "target", "data_type"] + feature_set
-    if set_type == "train":
-        df, _ = split_train_test(load_full_data(data_dir, columns))
-    elif set_type == "test":
-        _, df = split_train_test(load_full_data(data_dir, columns))
-    elif set_type == "full":
-        df = load_full_data(data_dir, columns)
-    elif set_type == "val_test":
-        df = pd.read_parquet(data_dir / "validation_int8.parquet", columns=columns)
-        df = df[df["data_type"] == "test"]
-        del df["target"]  # test targets are NaNs
-    elif set_type == "live":
-        df = pd.read_parquet(data_dir / "live_int8.parquet", columns=columns)
-        df.drop(columns=["era", "target"], inplace=True)
-    return df.drop(columns=["data_type"])
-
-
-def get_feature_set(data_dir: Path, features: str) -> list:
+def get_feature_set(data_dir: Path, feature_set_size: str) -> list:
     with open(data_dir / "features.json") as feature_file:
         feature_metadata = json.load(feature_file)
-    feature_set = feature_metadata["feature_sets"][features]
+    feature_set = feature_metadata["feature_sets"][feature_set_size]
     return feature_set
 
 
-def load_full_data(data_dir: Path, columns: list) -> pd.DataFrame:
+def load_train_data(
+    data_dir: Path, features: list[str], targets: list[str]
+) -> pd.DataFrame:
+    df, _ = split_train_test(load_full_data(data_dir, features, targets))
+    return df
+
+
+def load_test_data(
+    data_dir: Path, features: list[str], targets: list[str]
+) -> pd.DataFrame:
+    _, df = split_train_test(load_full_data(data_dir, features, targets))
+    return df
+
+
+def load_full_data(
+    data_dir: Path, features: list[str], targets: list[str]
+) -> pd.DataFrame:
     df = pd.concat(
         [
-            pd.read_parquet(data_dir / fn, columns=columns)
+            pd.read_parquet(
+                data_dir / fn, columns=["era", "data_type"] + features + targets
+            )
             for fn in ["train_int8.parquet", "validation_int8.parquet"]
         ]
     )
     df = df[df["data_type"] != "test"]  # test targets are NaNs
+    del df["data_type"]
     verify_completeness(df)
     df = df.join(load_numerai_meta_model(data_dir)).reset_index()
     return df
@@ -52,6 +52,10 @@ def load_full_data(data_dir: Path, columns: list) -> pd.DataFrame:
 
 def load_numerai_meta_model(data_dir: Path) -> pd.DataFrame:
     return pd.read_parquet(data_dir / "meta_model.parquet")["numerai_meta_model"]
+
+
+def load_live_data(data_dir: Path, features: list[str]) -> pd.DataFrame:
+    return pd.read_parquet(data_dir / "live_int8.parquet", columns=features)
 
 
 def verify_completeness(df: pd.DataFrame) -> None:

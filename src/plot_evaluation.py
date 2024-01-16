@@ -18,9 +18,8 @@ df = pd.concat(
 ).reset_index()
 df["EraBins"] = df["Model"].str.split("_").str[-1].astype(int)
 df["Model"] = df["Model"].str.split("_").str[0]
-print(df)
 
-fig, axs = plt.subplots(3, 1)
+fig, axs = plt.subplots(4, 1)
 fig.set_figheight(10)
 fig.set_figwidth(20)
 axs[0].title.set_text("Test Set Performance")
@@ -30,7 +29,7 @@ sns.barplot(
     hue="Model",
     data=df[df["Metric"].isin(["corr_mean", "mmc_mean", "corr_std", "mmc_std"])],
     ax=axs[0],
-)
+).set(xlabel=None)
 sns.barplot(
     x="Metric",
     y="Score",
@@ -41,12 +40,19 @@ sns.barplot(
         )
     ],
     ax=axs[1],
-)
+).set(xlabel=None)
 sns.barplot(
     x="Metric",
     y="Score",
     hue="EraBins",
-    data=df[df["Metric"].isin(["corr_mean", "mmc_mean", "corr_sharpe", "mmc_sharpe"])],
+    data=df[df["Metric"].isin(["corr_mean", "mmc_mean"])],
     ax=axs[2],
-).set(yscale="log")
+).set(xlabel=None)
+sns.barplot(
+    x="Metric",
+    y="Score",
+    hue="EraBins",
+    data=df[df["Metric"].isin(["corr_sharpe", "mmc_sharpe"])],
+    ax=axs[3],
+)
 plt.show()

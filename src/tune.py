@@ -4,12 +4,21 @@ import lightgbm as lgb
 from numerai_tools.scoring import numerai_corr
 
 from utils.config import Config
-from utils.data import load_data, split_df_into_bins, split_train_test, split_x_y
+from utils.data import (
+    get_feature_set,
+    load_train_data,
+    split_df_into_bins,
+    split_train_test,
+    split_x_y,
+)
 
 
 results_lst = []
 cfg = Config()
-dfs = split_df_into_bins(load_data("train", cfg.data_dir, cfg.features), cfg.era_bins)
+features = get_feature_set(cfg.data_dir, cfg.features)
+dfs = split_df_into_bins(
+    load_train_data(cfg.data_dir, features, ["target"]), cfg.era_bins
+)
 
 for i, df in enumerate(dfs):
     print(f"\n{'*'*13}\n{'*'*5} {i} {'*'*5}\n{'*'*13}\n")
