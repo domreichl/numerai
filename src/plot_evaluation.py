@@ -8,7 +8,7 @@ from utils.config import Config
 cfg = Config()
 
 df = pd.read_csv(cfg.eval_file_path)
-df.index = df["model"] + "_" + df["era_bins"].astype(str)
+df.index = df["model"] + "_" + df["target"] + "_" + df["era_bins"].astype(str)
 df.index.name = "Model"
 df.drop(
     columns=["model", "features", "era_bins", "data_version", "pred_std"], inplace=True
@@ -17,6 +17,7 @@ df = pd.concat(
     [df[[col]].rename(columns={col: "Score"}).assign(Metric=col) for col in df.columns]
 ).reset_index()
 df["EraBins"] = df["Model"].str.split("_").str[-1].astype(int)
+df["Target"] = df["Model"].str.split("_").str[1]
 df["Model"] = df["Model"].str.split("_").str[0]
 
 fig, axs = plt.subplots(4, 1)
