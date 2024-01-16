@@ -1,9 +1,7 @@
 ### Next Steps
-0. fix evaluate.py:
-    - load y_test again for era, numerai_meta_model, etc.
-    - enable multi-target results
-    - plot cumsum over eras
-    - analyze small_2bins vs. small_4bins vs. small_6bins
+0. small bins:
+    - execute evaluate.py with self.era_bins = 6 in config.py
+    - execute plot_evaluation.py to analyze small_2bins vs. small_4bins vs. small_6bins
         - if small_2bins > small_4bins & small_6bins  --> keep setting era_bins in config.py with formula
         - otherwise --> set era_bins in config.yaml to best int and load in config.py as before
 1. feature_sets x targets:
@@ -18,6 +16,7 @@
         - base models
         - different first-order ensembles (within each run; e.g., cyrus vs. 20targets)
         - different second-order ensembles (over all runs/first-order ensembles with implicit weighting)
+    - plot cumsum over eras
 2. new ensembles:
     - evaluate.py:
         - load y_test again for era, numerai_meta_model, etc.
