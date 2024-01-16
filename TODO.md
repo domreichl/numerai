@@ -1,17 +1,35 @@
 ### Next Steps
-1. target ensemble:
-    - with "manual" weights: duplicating prediction columns N-M times for important targets
-        - M for the main target (target_cyrus_v4_20)
-        - N+ for prominent targets (teager, jerome, ralph)
-    - each target represents a type of stock market return
-        - eg. residual to market/country/sector vs market/country/style
-        - over a time horizon (e.g., 20 or 60 market days)
-    - auxiliary targets may contain NaNs
-2. additional features:
-    - 'all' & 8 feature_groups
-    - *_benchmark_models.parquet
-3. further ideas:
-    - cluster analyses of features & targets
+0. fix evaluate.py:
+    - load y_test again for era, numerai_meta_model, etc.
+    - enable multi-target results
+    - plot cumsum over eras
+    - analyze small_2bins vs. small_4bins vs. small_6bins
+        - if small_2bins > small_4bins & small_6bins  --> keep setting era_bins in config.py with formula
+        - otherwise --> set era_bins in config.yaml to best int and load in config.py as before
+1. feature_sets x targets:
+    - feature sets:
+        [x] small (42)
+        [ ] medium (705)
+        [ ] 8 feature groups (1226, 35-290 per group)
+        [x] ignore 'all' feature for now (crashes my laptop)
+    - targets = {cyrus, 20targets}
+    - total runs: 1xsmall@20targets, 1xmedium@20targets, 8xfeatureGroup@20targets
+    - evaluate/plot:
+        - base models
+        - different first-order ensembles (within each run; e.g., cyrus vs. 20targets)
+        - different second-order ensembles (over all runs/first-order ensembles with implicit weighting)
+2. new ensembles:
+    - evaluate.py:
+        - load y_test again for era, numerai_meta_model, etc.
+
+    - update plot_evaluation.py
+    - update prod_predict.py: integration of target_weights
+3. check "impute_missing":
+    - perform adversarial_validation on missing vs. non-missing
+    - if ROC-AUC=0.5 -> keep imputing
+4. further ideas:
+    - add *_benchmark_models.parquet as features (warning: this will likely decrease MMC)
+    - cluster analyses of features & targets (also don't forget feature_stats)
     - numerai_corr as loss for LGB/XGB/StackingNet (see book pp.136-139)            
     - feature neutralization
         - goal: reduce the risk of feature exposures

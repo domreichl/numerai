@@ -1,23 +1,17 @@
 import optuna
+import numpy as np
 import pandas as pd
 import lightgbm as lgb
 from numerai_tools.scoring import numerai_corr
 
 from utils.config import Config
-from utils.data import (
-    get_feature_set,
-    load_train_data,
-    split_df_into_bins,
-    split_train_test,
-    split_x_y,
-)
+from utils.data import load_train_data, split_df_into_bins, split_train_test, split_x_y
 
 
 results_lst = []
 cfg = Config()
-features = get_feature_set(cfg.data_dir, cfg.features)
 dfs = split_df_into_bins(
-    load_train_data(cfg.data_dir, features, ["target"]), cfg.era_bins
+    load_train_data(cfg.data_dir, cfg.features, cfg.targets), cfg.era_bins
 )
 
 for i, df in enumerate(dfs):
@@ -35,12 +29,15 @@ for i, df in enumerate(dfs):
             colsample_bytree=trial.suggest_float("colsample_bytree", 0.1, 1.0),
             force_col_wise=True,
         )
-        model.fit(x_train, y_train["target"])
-        y_test["prediction"] = model.predict(x_test)
-        per_era_corr = y_test.groupby("era").apply(
-            lambda x: numerai_corr(x[["prediction"]], x["target"])
-        )
-        return float(per_era_corr.mean())
+        corrs = []
+        for target in cfg.targets:
+            model.fit(x_train, y_train[target])
+            y_test["prediction"] = model.predict(x_test)
+            per_era_corr = y_test.groupby("era").apply(
+                lambda x: numerai_corr(x[["prediction"]], x[target])
+            )
+            corrs.append(per_era_corr.mean())
+        return float(np.mean(corrs))
 
     study = optuna.create_study(
         direction="maximize",

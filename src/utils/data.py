@@ -1,4 +1,3 @@
-import json
 import numpy as np
 import pandas as pd
 from pathlib import Path
@@ -9,13 +8,6 @@ def download_data(data_files: list) -> None:
     napi = NumerAPI()
     for file in data_files:
         napi.download_dataset(file)
-
-
-def get_feature_set(data_dir: Path, feature_set_size: str) -> list:
-    with open(data_dir / "features.json") as feature_file:
-        feature_metadata = json.load(feature_file)
-    feature_set = feature_metadata["feature_sets"][feature_set_size]
-    return feature_set
 
 
 def load_train_data(
@@ -45,8 +37,20 @@ def load_full_data(
     )
     df = df[df["data_type"] != "test"]  # test targets are NaNs
     del df["data_type"]
-    verify_completeness(df)
+    df = impute_missing(df)
     df = df.join(load_numerai_meta_model(data_dir)).reset_index()
+    return df
+
+
+def impute_missing(df: pd.DataFrame) -> pd.DataFrame:
+    for col in df.columns:
+        nans = df[df[col].isna()]
+        if len(nans) > 0:
+            if col.startswith("target"):
+                print(f"Imputing {len(nans)} NaNs in {col} with 0.5")
+                df[col] = df[col].fillna(0.5)
+            else:
+                raise Exception(f"{col} contains NaNs")
     return df
 
 
@@ -56,15 +60,6 @@ def load_numerai_meta_model(data_dir: Path) -> pd.DataFrame:
 
 def load_live_data(data_dir: Path, features: list[str]) -> pd.DataFrame:
     return pd.read_parquet(data_dir / "live_int8.parquet", columns=features)
-
-
-def verify_completeness(df: pd.DataFrame) -> None:
-    incomplete_eras = []
-    for col in df.columns:
-        nans = df[df[col].isna()]
-        if len(nans) > 0:
-            incomplete_eras.extend(nans["era"].unique())
-    assert len(incomplete_eras) == 0
 
 
 def split_df_into_bins(df: pd.DataFrame, n_bins: int) -> list[pd.DataFrame]:
@@ -84,5 +79,8 @@ def split_train_test(df: pd.DataFrame, eras_to_embargo: int = 4) -> tuple:
 
 def split_x_y(df: pd.DataFrame) -> tuple:
     x = df[[col for col in df.columns if col.startswith("feature")]]
-    y = df[["id", "era", "target", "numerai_meta_model"]]
+    y = df[
+        ["id", "era", "numerai_meta_model"]
+        + [col for col in df.columns if col.startswith("target")]
+    ]
     return x, y
