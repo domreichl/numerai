@@ -17,7 +17,3 @@ base_params:
   num_leaves: 31
   learning_rate: 0.02
   colsample_bytree: 0.1
-meta_params:
-  units: 32
-  layers: 2
-  dropout_rate: 0.1

@@ -5,33 +5,35 @@ from pathlib import Path
 from numerai_tools.scoring import numerai_corr, correlation_contribution
 
 
-def load_predictions(csv_path: Path) -> pd.DataFrame:
-    return pd.read_csv(
-        csv_path, usecols=["id", "era", "target", "prediction", "base_idx"]
-    )
-
-
 def process_predictions(predictions: pd.DataFrame) -> pd.DataFrame:
     # create a prediction column per base_idx
     df = (
         predictions[predictions["base_idx"] == 0]
-        .rename(columns={"prediction": f"pred_0"})
+        .rename(columns={"prediction": f"lgb_0"})
         .drop(columns="base_idx")
     )
     for i in range(1, predictions["base_idx"].max() + 1):
         df = pd.merge(
             df,
             predictions[predictions["base_idx"] == i]
-            .rename(columns={"prediction": f"pred_{i}"})
+            .rename(columns={"prediction": f"lgb_{i}"})
             .drop(columns="base_idx"),
-            on=["id", "era", "target"],
+            on=["id", "era", "target", "numerai_meta_model"],
             how="outer",
         )
     df.set_index("id", inplace=True)
 
     # rank predictions to increase variance
-    pred_cols = [col for col in df.columns if col.startswith("pred")]
-    df = df.groupby("era")[pred_cols].rank(pct=True).assign(target=df["target"])
+    pred_cols = [col for col in df.columns if col.startswith("lgb")]
+    df = (
+        df.groupby("era")[pred_cols]
+        .rank(pct=True)
+        .assign(
+            target=df["target"],
+            era=df["era"],
+            numerai_meta_model=df["numerai_meta_model"],
+        )
+    )
 
     return df
 
@@ -74,28 +76,6 @@ def evaluate_predictions(y: pd.DataFrame) -> pd.DataFrame:
         {k: round(float(v), 5) for k, v in metrics.items()}, index=[0]
     )
     return metrics
-
-
-def postprocess_predictions(predictions: list, y: pd.DataFrame) -> pd.DataFrame:
-    y = y.copy().reset_index(drop=True)
-    y["prediction"] = predictions
-    y["prediction"] = y.groupby("era")["prediction"].rank(pct=True)
-    return y
-
-
-def ensemble_predictions(predictions: pd.DataFrame, y: pd.DataFrame) -> pd.DataFrame:
-    y = y.copy().reset_index(drop=True)
-    bins = list(range(predictions["base_idx"].nunique()))
-    df = y.reset_index(drop=True).join(
-        pd.DataFrame(
-            {
-                i: predictions[predictions["base_idx"] == i]["prediction"].values
-                for i in bins
-            }
-        )
-    )
-    y["prediction"] = df.groupby("era")[bins].rank(pct=True).mean(axis=1)
-    return y
 
 
 def generate_predictions(features: pd.DataFrame, model_path: Path) -> pd.Series:

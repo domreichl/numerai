@@ -46,4 +46,4 @@ for i, df in enumerate(dfs):
     results.sort_values("CORR", ascending=False, inplace=True)
     results_lst.append(results.assign(bin=i, era_bins=cfg.era_bins))
 
-pd.concat(results_lst).to_csv(cfg.results_dir / "tuning_base.csv", sep=";", index=False)
+pd.concat(results_lst).to_csv(cfg.results_dir / "tuning/base.csv", index=False)

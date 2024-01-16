@@ -9,19 +9,3 @@ base_params:
     - 0.02
   colsample_bytree:
     - 0.1
-meta_params:
-  units:
-    - 32
-    - 64
-    - 128
-    - 256
-    - 512
-  layers:
-    - 2
-    - 4
-    - 6
-    - 8
-  dropout_rate:
-    - 0.1
-    - 0.3
-    - 0.5
