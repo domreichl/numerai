@@ -11,9 +11,7 @@ def load_predictions(csv_path: Path) -> pd.DataFrame:
     )
 
 
-def process_predictions(
-    predictions: pd.DataFrame, impute_missing: bool
-) -> pd.DataFrame:
+def process_predictions(predictions: pd.DataFrame) -> pd.DataFrame:
     # create a prediction column per base_idx
     df = (
         predictions[predictions["base_idx"] == 0]
@@ -31,13 +29,8 @@ def process_predictions(
         )
     df.set_index("id", inplace=True)
 
-    # impute missing predictions (base model train eras) with means over other models' predictions
-    pred_cols = [col for col in df.columns if col.startswith("pred")]
-    if impute_missing:
-        for col in pred_cols:
-            df[col].fillna(df[pred_cols].drop(columns=[col]).mean(axis=1), inplace=True)
-
     # rank predictions to increase variance
+    pred_cols = [col for col in df.columns if col.startswith("pred")]
     df = df.groupby("era")[pred_cols].rank(pct=True).assign(target=df["target"])
 
     return df

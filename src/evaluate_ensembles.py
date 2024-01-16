@@ -14,7 +14,7 @@ from utils.prediction import (
 
 cfg = Config()
 predictions = load_predictions(cfg.base_dir / "test_predictions.csv")
-x_test = process_predictions(predictions, impute_missing=True).drop(columns="target")
+x_test = process_predictions(predictions).drop(columns="target")
 _, y_test = split_x_y(load_data("test", cfg.data_dir, cfg.features))
 
 y_base = ensemble_predictions(predictions, y_test)

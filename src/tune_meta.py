@@ -25,7 +25,7 @@ def objective(trial) -> float:
 cfg = Config()
 
 preds = process_predictions(
-    load_predictions(cfg.base_dir / "train_predictions.csv"), impute_missing=True
+    load_predictions(cfg.base_dir / "train_predictions.csv")
 ).reset_index()
 train = preds.sample(frac=0.8, random_state=2)
 x_train = np.array(train.drop(columns=["id", "target"]))

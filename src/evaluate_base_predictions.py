@@ -1,6 +1,4 @@
 import pandas as pd
-import seaborn as sns
-import matplotlib.pyplot as plt
 from numerai_tools.scoring import numerai_corr
 
 from utils.config import Config
@@ -9,15 +7,13 @@ from utils.prediction import load_predictions, process_predictions
 
 cfg = Config()
 
-df = process_predictions(
-    load_predictions(cfg.base_dir / "train_predictions.csv"), impute_missing=False
-)
+df = process_predictions(load_predictions(cfg.base_dir / "val_predictions.csv"))
 
 corrs = [
     numerai_corr(
         df[[f"pred_{i}"]].dropna(), df[[f"pred_{i}", "target"]].dropna()["target"]
     )
-    for i in range(cfg.era_bins)
+    for i in range(cfg.era_bins - 1)
 ]
 results = pd.concat(corrs).reset_index()
 results.columns = ["base_model", "CORR"]

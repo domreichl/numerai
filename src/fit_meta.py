@@ -10,7 +10,7 @@ from utils.prediction import load_predictions, process_predictions
 cfg = Config()
 
 preds = process_predictions(
-    load_predictions(cfg.base_dir / "train_predictions.csv"), impute_missing=True
+    load_predictions(cfg.base_dir / "val_predictions.csv")
 ).reset_index()
 
 x_train = np.array(preds.drop(columns=["id", "target"]))
