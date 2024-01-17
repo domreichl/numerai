@@ -47,7 +47,7 @@ def impute_missing(df: pd.DataFrame) -> pd.DataFrame:
         nans = df[df[col].isna()]
         if len(nans) > 0:
             if col.startswith("target"):
-                mode = float(df[col].mode())
+                mode = float(df[col].mode().iloc[0])
                 print(f"Imputing {len(nans)} NaNs in {col} with {mode} (mode)")
                 df[col] = df[col].fillna(mode)
             else:
