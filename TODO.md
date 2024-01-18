@@ -1,12 +1,5 @@
 ### Next Steps
-1. feature_sets x targets:
-    - feature sets:
-        [x] small (42)
-        [ ] medium (705)
-        [ ] 8 feature groups (1226, 35-290 per group)
-        [x] ignore 'all' feature for now (crashes my laptop)
-    - targets = {cyrus, 20targets}
-    - total runs: 1xsmall@20targets, 1xmedium@20targets, 8xfeatureGroup@20targets
+1. {small, medium} x {20 targets}:
     - evaluate/plot:
         - base models
         - different first-order ensembles (within each run; e.g., cyrus vs. 20targets)
@@ -14,6 +7,7 @@
     - plot cumsum over eras
 2. execute prod_train.py -> update prod_predict.py: integration of target_weights -> release new models
 3. further ideas:
+    - experiment with the 8 feature groups (1226 features, 35-290 per group) 
     - add *_benchmark_models.parquet as features (warning: this will likely decrease MMC)
     - cluster analyses of features & targets (also don't forget feature_stats)
     - numerai_corr as loss for LGB/XGB/StackingNet (see book pp.136-139)            

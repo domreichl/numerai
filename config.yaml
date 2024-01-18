@@ -9,7 +9,7 @@ data_files:
   - live_int8.parquet
   - live_benchmark_models.parquet
   - live_example_preds.csv
-feature_set_size: medium
+feature_set: medium
 target_weights:
   cyrus: 1
   tyler: 1

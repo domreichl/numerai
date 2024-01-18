@@ -33,7 +33,7 @@ for target_name, target in zip(cfg.target_names, cfg.targets):
         ).assign(target=target_name)
     )
 results = pd.concat(results).assign(
-    features=cfg.feature_set_size,
+    features=cfg.feature_set,
     era_bins=cfg.era_bins,
     data_version=cfg.data_version,
 )

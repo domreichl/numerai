@@ -45,14 +45,14 @@ sns.barplot(
 sns.barplot(
     x="Metric",
     y="Score",
-    hue="EraBins",
+    hue="Target",  # "EraBins",
     data=df[df["Metric"].isin(["corr_mean", "mmc_mean"])],
     ax=axs[2],
 ).set(xlabel=None)
 sns.barplot(
     x="Metric",
     y="Score",
-    hue="EraBins",
+    hue="Target",  # "EraBins",
     data=df[df["Metric"].isin(["corr_sharpe", "mmc_sharpe"])],
     ax=axs[3],
 )
