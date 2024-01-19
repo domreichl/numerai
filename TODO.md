@@ -1,4 +1,5 @@
 ### Next Steps
+0. fit_predict mediumx20targets with 6 era_bins -> compare performance to "medium_4bins_20targets"<=>"evaluation_medium.csv" -> finish findings.md
 1. {small, medium} x {20 targets}:
     - evaluate/plot:
         - base models
@@ -7,6 +8,10 @@
     - plot cumsum over eras
 2. execute prod_train.py -> update prod_predict.py: integration of target_weights -> release new models
 3. further ideas:
+    - treat target as a categorical variable:
+        - method A: use CatBoost
+        - method B: use multi-class classification (each bin is a category)
+        - method C: for each target bin, train a binary One-Vs-All RandomForestClassifier (==0.0 vs. !=0.0, ==0.5 vs. !=0.05) and ensemble the results (warning: much less efficient than multi-class classification)
     - experiment with the 8 feature groups (1226 features, 35-290 per group) 
     - add *_benchmark_models.parquet as features (warning: this will likely decrease MMC)
     - cluster analyses of features & targets (also don't forget feature_stats)

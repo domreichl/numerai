@@ -1,0 +1,21 @@
+# Findings
+
+1. Adversarial Validation along Time Dimension:
+    - see adversarial_validation.ipynb
+    - Method: training a binary RandomForestClassifier on class 0 = first 40% of eras and class 1 = last 40% of eras
+    - Result: ROC-AUC = 0.791
+    - Conclusion: significant distributional drift in features over time; therefore, split data into bin_eras and ensemble the base models trained on each bin
+2. Adversarial Validation of Missing Target Values:
+    - see missing_values.ipynb
+    - Method: training a binary RandomForestClassifier on class 0 = target value missing and class 1 = target available
+    - Results:
+        - ROC-AUC for 3 targets with missing values: jerome=0.69, ben=0.79, jeremy=0.8
+        - For comparison of NaNs vs. specific target values [0.0, 0.25, 0.5, 0.75, 1.0], the ROC-AUC is even higher (0.81-0.92)
+    - Conclusions:
+        - Significant difference in features for available vs. missing target values
+        - No significant difference in adversarial results between features for NaNs and those for a specific target value (i.e., NaN features are a category of their own)
+    - Futher considerations:
+        - Target value = 0.5 in 50% of cases
+        - Target value = NaN in 0.5% of cases -> negligible -> just use the mode for imputation
+3. Number of era_bins:
+    - The optimal number of era_bins is 6 (see results/evaluation_era_bins).

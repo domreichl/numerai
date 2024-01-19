@@ -9,6 +9,7 @@ data_files:
   - live_int8.parquet
   - live_benchmark_models.parquet
   - live_example_preds.csv
+era_bins: 6
 feature_set: medium
 target_weights:
   cyrus: 1

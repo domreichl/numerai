@@ -22,7 +22,7 @@ class Config:
         self.target_weights = list(cfg["target_weights"].values())
 
         # PARAMETERS
-        self.era_bins = max(2, round(len(self.features) / 200))
+        self.era_bins = cfg["era_bins"]
         self.base_params = cfg["base_params"]
         self.tuning_params = load_yaml_file("tuning.yaml")
         self.tuning_base_params = self.tuning_params["base_params"]
