@@ -1,11 +1,5 @@
 ### Next Steps
-0. fit_predict mediumx20targets with 6 era_bins -> compare performance to "medium_4bins_20targets"<=>"evaluation_medium.csv" -> finish findings.md
-1. {small, medium} x {20 targets}:
-    - evaluate/plot:
-        - base models
-        - different first-order ensembles (within each run; e.g., cyrus vs. 20targets)
-        - different second-order ensembles (over all runs/first-order ensembles with implicit weighting)
-    - plot cumsum over eras
+1. analyze meta-ensemble performances (see sheet)
 2. execute prod_train.py -> update prod_predict.py: integration of target_weights -> release new models
 3. further ideas:
     - treat target as a categorical variable:

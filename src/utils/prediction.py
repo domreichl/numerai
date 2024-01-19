@@ -5,39 +5,6 @@ from pathlib import Path
 from numerai_tools.scoring import numerai_corr, correlation_contribution
 
 
-def process_predictions(predictions: pd.DataFrame) -> pd.DataFrame:
-    # create a prediction column per base_idx
-    df = (
-        predictions[predictions["base_idx"] == 0]
-        .rename(columns={"prediction": f"lgb_0"})
-        .drop(columns="base_idx")
-    )
-    for i in range(1, predictions["base_idx"].max() + 1):
-        df = pd.merge(
-            df,
-            predictions[predictions["base_idx"] == i]
-            .rename(columns={"prediction": f"lgb_{i}"})
-            .drop(columns="base_idx"),
-            on=["id", "era", "target", "numerai_meta_model"],
-            how="outer",
-        )
-    df.set_index("id", inplace=True)
-
-    # rank predictions to increase variance
-    pred_cols = [col for col in df.columns if col.startswith("lgb")]
-    df = (
-        df.groupby("era")[pred_cols]
-        .rank(pct=True)
-        .assign(
-            target=df["target"],
-            era=df["era"],
-            numerai_meta_model=df["numerai_meta_model"],
-        )
-    )
-
-    return df
-
-
 def evaluate_predictions(y: pd.DataFrame) -> pd.DataFrame:
     per_era_corr = y.groupby("era").apply(
         lambda era: numerai_corr(era[["prediction"]], era["target"])

@@ -32,7 +32,6 @@ class Config:
         self.base_dir = self.models_dir / f"base/{self.feature_set}"
         self.base_dir.mkdir(parents=True, exist_ok=True)
         self.results_dir = get_root_dir() / "results"
-        self.eval_file_path = self.results_dir / "evaluation.csv"
         self.prod_dir = (
             self.models_dir
             / "prod"
