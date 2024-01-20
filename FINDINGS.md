@@ -19,8 +19,13 @@
 3. Number of era_bins:
     - The optimal number of era_bins is 6 (see results/evaluation_era_bins).
 4. Features:
+    - see find_top_target.ipynb
     - Training on 'medium' is significantly better than on 'small'.
     - Ensembling on 'medium' alone is better than on an ensemble of 'medium' and 'small' combined.
 5. Targets:
+    - see find_top_target.ipynb
     - The best target ensemble combines 4 top targets (cyrus, xerxes, caroline, and echo).
     - Actually, dropping the main target (cyrus) as well and keeping only 3 (xerxes, caroline, and echo) would produce even better results.
+6. Ensembling Order:
+    - Is it better to (a) ensemble everything at once (super-ensemble) or (b) first over eras, then over targets or (c) first over targets, then over eras?
+    - The difference is very small, but the raking of ordering methods is: (c) > (a) > (b), so ensemble over targets first.

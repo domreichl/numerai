@@ -12,7 +12,7 @@ data_files:
 era_bins: 6
 feature_set: medium
 targets:
-  - cyrus
+  # - cyrus
   - xerxes
   - caroline
   - echo
@@ -22,4 +22,5 @@ base_params:
   num_leaves: 31
   learning_rate: 0.02
   colsample_bytree: 0.1
-model_name: WISIGERNO_TE4
+ensemble_method: targets_first
+model_name: WISIGERNO_TE3

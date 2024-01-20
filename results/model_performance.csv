@@ -1,4 +1,4 @@
-corr_mean,corr_std,corr_sharpe,corr_max_drawdown,mmc_mean,mmc_std,mmc_sharpe,mmc_max_drawdown,model_name,model_file,model_description,features,era_bins,data_version
-0.01508,0.01986,0.75952,0.14615,0.00404,0.00895,0.45167,0.03486,WISIGERNO_BASE,prod/20240113/predict.pkl,base ensemble over era_bins,medium,6,v4.3
-0.0165,0.02034,0.81099,0.15084,0.0049,0.00881,0.55659,0.03409,WISIGERNO_TE4,prod/20240120/wisigerno_te4.pkl,target ensemble over 4 targets (cyrus/xerxes/caroline/echo),medium,6,v4.3
-0.01682,0.02044,0.82308,0.15343,0.00516,0.00889,0.58057,0.03374,WISIGERNO_TE3,prod/20240120/wisigerno_te3.pkl,target ensemble over 3 targets (xerxes/caroline/echo),medium,6,v4.3
+corr_mean,corr_std,corr_sharpe,corr_max_drawdown,mmc_mean,mmc_std,mmc_sharpe,mmc_max_drawdown,model_name,model_file,model_description,ensemble_method,features,era_bins,data_version
+0.01508,0.01986,0.75952,0.14615,0.00404,0.00895,0.45167,0.03486,WISIGERNO_BASE,prod/20240113/predict.pkl,base ensemble over era_bins,simple,medium,6,v4.3
+0.01612,0.02014,0.80024,0.15208,0.00488,0.00901,0.54164,0.03303,WISIGERNO_TE4,prod/20240120/wisigerno_te4.pkl,target ensemble over 4 targets (cyrus/xerxes/caroline/echo),targets_first,medium,6,v4.3
+0.01644,0.02027,0.81106,0.15252,0.00515,0.00913,0.56448,0.03298,WISIGERNO_TE3,prod/20240120/wisigerno_te3.pk,target ensemble over 3 targets (xerxes/caroline/echo),targets_first,medium,6,v4.3
