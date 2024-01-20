@@ -11,25 +11,24 @@ assert cloudpickle.__version__ == "2.2.1"
 assert pd.__version__ == "1.5.3"
 
 cfg = Config()
-print("Ensemble method:", cfg.ensemble_method)
-if cfg.ensemble_method == "targets_first":
-    models = [
-        [
-            lgb.Booster(model_file=cfg.prod_dir / f"lgb{i}_{tn}.txt")
-            for tn in cfg.target_names
-        ]
-        for i in range(cfg.era_bins)
-    ]
-elif cfg.ensemble_method == "bins_first":
-    models = [
-        [
-            lgb.Booster(model_file=cfg.prod_dir / f"lgb{i}_{tn}.txt")
-            for i in range(cfg.era_bins)
-        ]
+
+# targets_first
+models = [
+    [
+        lgb.Booster(model_file=cfg.prod_dir / f"lgb{i}_{tn}.txt")
         for tn in cfg.target_names
     ]
-else:
-    raise Exception(f"{cfg.ensemble_method} is not a valid ensemble method.")
+    for i in range(cfg.era_bins)
+]
+
+# bins_first
+# models = [
+#     [
+#         lgb.Booster(model_file=cfg.prod_dir / f"lgb{i}_{tn}.txt")
+#         for i in range(cfg.era_bins)
+#     ]
+#     for tn in cfg.target_names
+# ]
 
 
 def predict(live_features: pd.DataFrame) -> pd.DataFrame:

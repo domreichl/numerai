@@ -25,7 +25,6 @@ class Config:
         self.base_params = cfg["base_params"]
         self.tuning_params = load_yaml_file("tuning.yaml")
         self.tuning_base_params = self.tuning_params["base_params"]
-        self.ensemble_method = cfg["ensemble_method"]
 
         # OUTPUTS
         self.models_dir = get_root_dir() / "models"
