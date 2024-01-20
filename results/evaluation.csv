@@ -1,0 +1,6 @@
+pred_std,corr_mean,corr_std,corr_sharpe,corr_max_drawdown,mmc_mean,mmc_std,mmc_sharpe,mmc_max_drawdown,ensemble,features,era_bins,data_version
+0.28868,0.01508,0.01986,0.75952,0.14615,0.00404,0.00895,0.45168,0.03486,main_target,medium,6,v4.3
+0.27729,0.01682,0.02044,0.82308,0.15343,0.00516,0.00889,0.58057,0.03374,top3_targets,medium,6,v4.3
+0.27782,0.0165,0.02034,0.81099,0.15084,0.0049,0.00881,0.55659,0.03409,top4_targets,medium,6,v4.3
+0.27819,0.01643,0.02054,0.79965,0.15866,0.00481,0.00915,0.52592,0.03536,top5_targets,medium,6,v4.3
+0.27782,0.0165,0.02034,0.81099,0.15084,0.0049,0.00881,0.55659,0.03409,all_targets,medium,6,v4.3

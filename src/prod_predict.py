@@ -11,12 +11,11 @@ assert cloudpickle.__version__ == "2.2.1"
 assert pd.__version__ == "1.5.3"
 
 cfg = Config()
-base_models = []
-for i in range(cfg.era_bins):
-    for target_name in cfg.target_names:
-        base_models.append(
-            lgb.Booster(model_file=cfg.prod_dir / f"lgb{i}_{target_name}.txt")
-        )
+base_models = [
+    lgb.Booster(model_file=cfg.prod_dir / f"lgb{i}_{target_name}.txt")
+    for target_name in cfg.target_names
+    for i in range(cfg.era_bins)
+]
 
 
 def predict(live_features: pd.DataFrame) -> pd.DataFrame:
@@ -26,17 +25,13 @@ def predict(live_features: pd.DataFrame) -> pd.DataFrame:
             for i, model in enumerate(base_models)
         }
     )
-
-    # TODO: integrate cfg.target_weights !!
-
     live_preds["prediction"] = live_preds.rank(pct=True).mean(axis=1)
     live_preds.index = live_features.index
     submission = live_preds[["prediction"]]
-    # submission["prediction"] = submission["prediction"].rank(pct=True, method="first")
     return submission
 
 
 print(predict(load_live_data(cfg.data_dir, cfg.features)))
 
-with open(cfg.prod_dir / "predict.pkl", "wb") as file:
+with open(cfg.prod_dir / f"{cfg.model_name}.pkl", "wb") as file:
     file.write(cloudpickle.dumps(predict))

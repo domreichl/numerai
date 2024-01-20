@@ -17,9 +17,8 @@ class Config:
         with open(self.data_dir / "features.json") as feature_file:
             feature_metadata = json.load(feature_file)
         self.features = list(feature_metadata["feature_sets"][self.feature_set])
-        self.target_names = list(cfg["target_weights"].keys())
+        self.target_names = cfg["targets"]
         self.targets = [f"target_{name}_v4_20" for name in self.target_names]
-        self.target_weights = list(cfg["target_weights"].values())
 
         # PARAMETERS
         self.era_bins = cfg["era_bins"]
@@ -37,6 +36,7 @@ class Config:
             / "prod"
             / "".join(str(dt.datetime.today().date()).split("-"))
         )
+        self.model_name = cfg["model_name"]
 
 
 def load_yaml_file(file_name: str) -> dict:

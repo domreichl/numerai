@@ -1,5 +1,4 @@
-# Findings
-
+## Findings
 1. Adversarial Validation along Time Dimension:
     - see adversarial_validation.ipynb
     - Method: training a binary RandomForestClassifier on class 0 = first 40% of eras and class 1 = last 40% of eras
@@ -19,3 +18,9 @@
         - Target value = NaN in 0.5% of cases -> negligible -> just use the mode for imputation
 3. Number of era_bins:
     - The optimal number of era_bins is 6 (see results/evaluation_era_bins).
+4. Features:
+    - Training on 'medium' is significantly better than on 'small'.
+    - Ensembling on 'medium' alone is better than on an ensemble of 'medium' and 'small' combined.
+5. Targets:
+    - The best target ensemble combines 4 top targets (cyrus, xerxes, caroline, and echo).
+    - Actually, dropping the main target (cyrus) as well and keeping only 3 (xerxes, caroline, and echo) would produce even better results.
