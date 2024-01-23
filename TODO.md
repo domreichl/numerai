@@ -1,5 +1,16 @@
 ### Next Steps
-
+1. Autoencoder Experiments:
+    [ ] prepare Kaggle Notebook for training
+        [ ] pip installs
+        [ ] data update
+        [ ] code copy
+        [ ] test GPU for TF
+    [ ] train autoencoder on full train set
+    [ ] compute latent space for full train set
+    [ ] analyze latent space
+    [ ] tune n=era_bins base models on latent spaces
+    [ ] fit & predict base models
+    [ ] evaluate base ensemble (goal: corr_sharpe>0.8, mmc_sharpe>0.5) 
 
 ### Further Ideas
 1. treat target as a categorical variable:
