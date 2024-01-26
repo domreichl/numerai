@@ -38,19 +38,18 @@ def sample_batch_from_era(path, batch_size):
     return X, X
 
 
-def build_dataset(data_paths, batch_size):
-    return (
-        tf.data.Dataset.from_tensor_slices(data_paths)
-        .map(
-            lambda x: tf.py_function(
-                func=lambda path: sample_batch_from_era(path, batch_size),
-                inp=[x],
-                Tout=[tf.float32, tf.float32],
-            )
+def build_dataset(data_paths, batch_size, shuffle=True):
+    dataset = tf.data.Dataset.from_tensor_slices(data_paths)
+    dataset = dataset.map(
+        lambda x: tf.py_function(
+            func=lambda path: sample_batch_from_era(path, batch_size),
+            inp=[x],
+            Tout=[tf.float32, tf.float32],
         )
-        .shuffle(buffer_size=80)
-        .prefetch(buffer_size=tf.data.AUTOTUNE)
-    )
+    ).prefetch(buffer_size=tf.data.AUTOTUNE)
+    if shuffle:
+        dataset = dataset.shuffle(buffer_size=80)
+    return dataset
 
 
 cfg = Config()
@@ -71,7 +70,7 @@ for depth in ["shallow", "deep"]:
         history = model.fit(
             epochs=epochs,
             x=build_dataset(train_data_paths, batch_size),
-            validation_data=build_dataset(val_data_paths, batch_size),
+            validation_data=build_dataset(val_data_paths, batch_size, shuffle=False),
             callbacks=[
                 keras.callbacks.EarlyStopping(
                     "val_loss", patience=3, restore_best_weights=True
