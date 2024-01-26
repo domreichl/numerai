@@ -13,6 +13,7 @@
         [ ] fit & predict base models
         [ ] evaluate base ensembles (goal: corr_sharpe>0.8, mmc_sharpe>0.5)
     [ ] optimize autoencoders by tuning batch_size & epochs
+    [ ] train final autoencoder on all train eras (no validation split)
 2. generate final autoencoded features for all eras
 3. build+evaluate real ensembles based on autoencoded features
 4. build+release prod model based on autoencoded features
