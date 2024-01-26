@@ -1,9 +1,9 @@
 ### Next Steps
 1. Autoencoder Experiments:
-    [ ] train 2x6 autoencoders 2x6=12
-        - latent_space_size = {2^4 - 2^9}
+    [ ] train 2x5=10 autoencoders
+        - latent_space_size = {2^5 - 2^9}
         - depth: {shallow, deep}
-    [ ] compute latent spaces with all 12 models for all eras (train+test)
+    [ ] compute latent spaces with all 10 models for all eras (train+test)
         - latent_space = model.encoder(train)
         - don't forget to also store id+era in output file
     [ ] evaluate all autoencoders on test eras using MSE
@@ -16,6 +16,10 @@
 2. generate final autoencoded features for all eras
 3. build+evaluate real ensembles based on autoencoded features
 4. build+release prod model based on autoencoded features
+
+### Next
+1. train & test my best model on the feature set from the forum
+    - https://forum.numer.ai/t/shatteredxs-improved-compact-feature-set-225-features-for-v4-3-midnight-data/6982/8
 
 ### Further Ideas
 1. experiment with the 8 feature groups (1226 features, 35-290 per group) 
