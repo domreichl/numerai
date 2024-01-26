@@ -1,13 +1,17 @@
 ### Next Steps
 1. Autoencoder Experiments:
+    [ ] data generator for Keras to batch-load & scale train+validation data
     [ ] prepare Kaggle Notebook for training
-        [ ] pip installs
-        [ ] data update
-        [ ] code copy
+        [x] pip installs
+        [x] data update
+        [x] code copy
         [ ] test GPU for TF
-    [ ] train autoencoder on full train set
-    [ ] compute latent space for full train set
+    [ ] train autoencoder 2x6: n_hidden = {1, 3} x latent_space_size = {2^4-2^9}
+    [ ] compute latent space (incl. id+era in output files!) for
+        [ ] train set
+        [ ] validation set (incl. test eras)
     [ ] analyze latent space
+        [ ] adversarial validation between spaces (A) and (B) -> if ROC-AUC>0.5, I need a greater training set
     [ ] tune n=era_bins base models on latent spaces
     [ ] fit & predict base models
     [ ] evaluate base ensemble (goal: corr_sharpe>0.8, mmc_sharpe>0.5) 
