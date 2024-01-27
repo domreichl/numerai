@@ -1,19 +1,30 @@
 ### Next Steps
 1. Autoencoder Experiments:
-    [ ] train 2x5=10 autoencoders
-        - latent_space_size = {2^5 - 2^9}
-        - depth: {shallow, deep}
-    [ ] compute latent spaces with all 10 models for all eras (train+test)
-        - latent_space = model.encoder(train)
-        - don't forget to also store id+era in output file
-    [ ] evaluate all autoencoders on test eras using MSE
+    [ ] autoencoder_fit.py
+        [x] deep, ls 32
+        [x] deep, ls 64
+        [ ] deep, ls 128
+        [ ] deep, ls 256
+        [ ] deep, ls 512
+    [ ] autoencoder_predict.py
+        [x] shallow all
+        [x] deep, ls 32 & 64
+        [ ] deep, ls 128, 256, 512
+    [ ] autoencoder_eval.py
+        [x] shallow
+        [ ] deep
+    [ ] analyze evaluation results
     [ ] analyze latent spaces
     [ ] based models trained on latent spaces
+        [ ] features
+            [ ] raw encodings
+            [ ] scaled encodings
+            [ ] binned encodings
+            [ ] binned encodings + small
         [ ] hyperparameter tuning
         [ ] fit & predict base models
         [ ] evaluate base ensembles (goal: corr_sharpe>0.8, mmc_sharpe>0.5)
-    [ ] optimize autoencoders by tuning batch_size & epochs
-    [ ] train final autoencoder on all train eras (no validation split)
+    [ ] optimize autoencoders by tuning batch_size & epochs (epochs only if 100 is often reached)
 2. generate final autoencoded features for all eras
 3. build+evaluate real ensembles based on autoencoded features
 4. build+release prod model based on autoencoded features
