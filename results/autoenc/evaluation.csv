@@ -1,0 +1,9 @@
+depth,latent_space_size,mse
+shallow,32,0.0887
+shallow,64,0.0743
+shallow,128,0.0651
+shallow,256,0.0512
+shallow,512,0.0381
+deep,32,0.0838
+deep,64,0.077
+deep,128,0.0635
