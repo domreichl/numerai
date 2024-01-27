@@ -15,6 +15,8 @@
     [ ] analyze evaluation results
     [x] analyze latent spaces
     [ ] autoencoder_lgb.py: fit base models on latent spaces + evaluation
+        [x] ls 32, 64, 128
+        [ ] ls 256, 512
     [ ] evaluate base ensembles trained on latent spaces (goal: corr_sharpe>0.8, mmc_sharpe>0.5)
     [ ] optimize autoencoders by tuning batch_size & epochs (epochs only if 100 is often reached)
 2. generate final autoencoded features for all eras
