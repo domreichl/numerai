@@ -60,43 +60,48 @@ train_data_paths = [data_dir + f"/era_{str(era).zfill(4)}.npy" for era in eras[:
 val_data_paths = [data_dir + f"/era_{str(era).zfill(4)}.npy" for era in eras[split:]]
 
 epochs = 100
-batch_size = 128  # {32, 64, 128, 256, 512, 1024, 2048, 4096}
-outfile = cfg.results_dir / "autoencoder_training.csv"
+outfile = cfg.results_dir / "autoenc/training.csv"
 
-for depth in ["shallow", "deep"]:
-    for latent_space_size in [32, 64, 128, 256, 512]:
-        model = Autoencoder(2376, latent_space_size, depth)
-        model.compile(optimizer="adam", loss="mse")
-        history = model.fit(
-            epochs=epochs,
-            x=build_dataset(train_data_paths, batch_size),
-            validation_data=build_dataset(val_data_paths, batch_size, shuffle=False),
-            callbacks=[
-                keras.callbacks.EarlyStopping(
-                    "val_loss", patience=3, restore_best_weights=True
+for batch_size in [64, 128, 256, 512]:
+    for depth in ["shallow", "deep"]:
+        for latent_space_size in [32, 64, 128, 256, 512]:
+            model = Autoencoder(2376, latent_space_size, depth)
+            model.compile(optimizer="adam", loss="mse")
+            history = model.fit(
+                epochs=epochs,
+                x=build_dataset(train_data_paths, batch_size),
+                validation_data=build_dataset(
+                    val_data_paths, batch_size, shuffle=False
                 ),
-                keras.callbacks.LearningRateScheduler(
-                    keras.optimizers.schedules.ExponentialDecay(1e-3, 1, 0.98)
-                ),
-            ],
-        )
-        model.save(cfg.models_dir / f"autoencoders/{depth}_{latent_space_size}")
-        loss = history.history["loss"]
-        val_loss = history.history["val_loss"]
-        df = pd.DataFrame(
-            {
-                "depth": depth,
-                "latent_space_size": latent_space_size,
-                "batch_size": batch_size,
-                "max_epochs": epochs,
-                "actual_epochs": len(loss),
-                "avg_mse": round(np.mean(loss), 4),
-                "min_mse": round(np.min(loss), 4),
-                "avg_val_mse": round(np.mean(val_loss), 4),
-                "min_val_mse": round(np.min(val_loss), 4),
-            },
-            index=[0],
-        )
-        if outfile.exists():
-            df = pd.concat([pd.read_csv(outfile), df])
-        df.to_csv(outfile, index=False)
+                callbacks=[
+                    keras.callbacks.EarlyStopping(
+                        "val_loss", patience=3, restore_best_weights=True
+                    ),
+                    keras.callbacks.LearningRateScheduler(
+                        keras.optimizers.schedules.ExponentialDecay(1e-3, 1, 0.98)
+                    ),
+                ],
+            )
+            model.save(
+                cfg.models_dir
+                / f"autoencoders/{depth}_{latent_space_size}_bs{batch_size}"
+            )
+            loss = history.history["loss"]
+            val_loss = history.history["val_loss"]
+            df = pd.DataFrame(
+                {
+                    "depth": depth,
+                    "latent_space_size": latent_space_size,
+                    "batch_size": batch_size,
+                    "max_epochs": epochs,
+                    "actual_epochs": len(loss),
+                    "avg_mse": round(np.mean(loss), 4),
+                    "min_mse": round(np.min(loss), 4),
+                    "avg_val_mse": round(np.mean(val_loss), 4),
+                    "min_val_mse": round(np.min(val_loss), 4),
+                },
+                index=[0],
+            )
+            if outfile.exists():
+                df = pd.concat([pd.read_csv(outfile), df])
+            df.to_csv(outfile, index=False)

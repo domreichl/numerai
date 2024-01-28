@@ -3,18 +3,17 @@
     [ ] autoencoder_predict.py
         [x] shallow
         [x] deep 32, 64, 128
-        [ ] deep 256, 512
-    [ ] autoencoder_eval.py
-        [x] shallow
-        [x] deep 32, 64, 128
-        [ ] deep 256, 512
+        [x] deep 256, 512
+        [ ] shallow bs 64, 256
+        [ ] shallow bs 512, 1024, 2048
     [ ] analyze evaluation results
-    [x] analyze latent spaces
+    [ ] manually remove all zero-cols from train_*_{256/512}
+        - then try to concat the 512-parts into one
+        - then remove them in autoencoder_lgb.py only under extra codition (< 256)
     [ ] autoencoder_lgb.py: fit base models on latent spaces + evaluation
         [x] ls 32, 64, 128
         [ ] ls 256, 512
     [ ] evaluate base ensembles trained on latent spaces (goal: corr_sharpe>0.8, mmc_sharpe>0.5)
-    [ ] optimize autoencoders by tuning batch_size
 2. generate final autoencoded features for all eras
 3. tune+build+evaluate real ensembles based on autoencoded features
 4. build+release prod model based on autoencoded features

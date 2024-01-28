@@ -22,7 +22,7 @@ for depth in ["shallow", "deep"]:
             infile = f"era_{str(era).zfill(4)}.npy"
             features = np.load(data_dir / infile)
             predictions = model.predict(features)
-            print(features.shape, predictions.shape)
+            assert features.shape == predictions.shape
             mse_lst.append(np.mean((features - predictions) ** 2))
         results.append(
             pd.DataFrame(
