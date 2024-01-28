@@ -1,9 +1,5 @@
 ### Next Steps
 1. Autoencoder Experiments:
-    [ ] autoencoder_fit.py
-        [x] shallow
-        [x] deep 32, 64, 128
-        [ ] deep 256, 512
     [ ] autoencoder_predict.py
         [x] shallow
         [x] deep 32, 64, 128
@@ -18,7 +14,7 @@
         [x] ls 32, 64, 128
         [ ] ls 256, 512
     [ ] evaluate base ensembles trained on latent spaces (goal: corr_sharpe>0.8, mmc_sharpe>0.5)
-    [ ] optimize autoencoders by tuning batch_size & epochs (epochs only if 100 is often reached)
+    [ ] optimize autoencoders by tuning batch_size
 2. generate final autoencoded features for all eras
 3. tune+build+evaluate real ensembles based on autoencoded features
 4. build+release prod model based on autoencoded features

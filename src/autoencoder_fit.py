@@ -59,7 +59,7 @@ split = int(len(eras) * 0.8)
 train_data_paths = [data_dir + f"/era_{str(era).zfill(4)}.npy" for era in eras[:split]]
 val_data_paths = [data_dir + f"/era_{str(era).zfill(4)}.npy" for era in eras[split:]]
 
-epochs = 100  # {100, 500, 1000} (>100 only for final models -> check results first!)
+epochs = 100
 batch_size = 128  # {32, 64, 128, 256, 512, 1024, 2048, 4096}
 outfile = cfg.results_dir / "autoencoder_training.csv"
 
