@@ -21,4 +21,5 @@ for file in ["train_int8.parquet", "validation_int8.parquet"]:
         arr = df[df["era"] == era].drop(columns="era").to_numpy()
         scaled = scaler.fit_transform(arr)
         print(f"\tSaving era {era}")
+        # TODO: save as parquet instead of npy file
         np.save(cfg.data_dir / f"numpy/era_{era}.npy", scaled)
