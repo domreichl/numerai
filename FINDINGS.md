@@ -29,3 +29,8 @@
 6. Ensembling Order:
     - Is it better to (a) ensemble everything at once (super-ensemble) or (b) first over eras, then over targets or (c) first over targets, then over eras?
     - The difference is very small, but the raking of ordering methods is: (c) > (a) > (b), so ensemble over targets first.
+7. Autoencoder:
+    - When comparing 1 vs. 3 hidden layers (shallow vs. deep) and a latent space size of {32, 64, 128, 256, 512}
+        - The lowest training & validation MSE is achieved by a shallow network with latent space size 512, trained with batch size 256.
+        - The highest CORR & MMC of subsequent booster models is achieved by a deep network with latent space size 128, trained with batch size [???].
+    - The best way to process autoencoding is binning percentage ranks (significantly better than raw encodings or ranks).
