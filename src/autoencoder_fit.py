@@ -32,6 +32,7 @@ class Autoencoder(keras.Model):
 
 
 def sample_batch_from_era(path, batch_size):
+    # TODO: load parquet instead of npy file
     array = np.load(path.numpy().decode("utf-8"))
     batch = array[np.random.choice(np.arange(array.shape[0]), batch_size)]
     X = tf.convert_to_tensor(np.squeeze(batch), tf.float32)
@@ -55,7 +56,7 @@ def build_dataset(data_paths, batch_size, shuffle=True):
 cfg = Config()
 data_dir = str(cfg.data_dir / "numpy/train")
 eras = list(range(1, 984))
-split = int(len(eras) * 0.8)
+split = int(len(eras) * 0.9)
 train_data_paths = [data_dir + f"/era_{str(era).zfill(4)}.npy" for era in eras[:split]]
 val_data_paths = [data_dir + f"/era_{str(era).zfill(4)}.npy" for era in eras[split:]]
 
