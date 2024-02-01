@@ -32,5 +32,7 @@
 7. Autoencoder:
     - When comparing 1 vs. 3 hidden layers (shallow vs. deep) and a latent space size of {32, 64, 128, 256, 512}
         - The lowest training & validation MSE is achieved by a shallow network with latent space size 512, trained with batch size 256.
-        - The highest CORR & MMC of subsequent booster models is achieved by a deep network with latent space size 128, trained with batch size [???].
-    - The best way to process autoencoding is binning percentage ranks (significantly better than raw encodings or ranks).
+        - The highest CORR & MMC of subsequent booster models is achieved by a deep network with latent space size 128, trained with batch size 512.
+    - The best way to process autoencodings is binning percentage ranks (significantly better than raw encodings or percentage ranks directly).
+        - How to rank before binning: Ranking features over all rows is better (for the best-performing model) than over rows grouped by era.
+    - Training with 'relu' for latent space activation was default; with 'tanh' or 'sigmoid', the loss failed to decrease during training.
