@@ -45,6 +45,19 @@ def evaluate_predictions(y: pd.DataFrame) -> pd.DataFrame:
     return metrics
 
 
+def process_encodings(
+    df: pd.DataFrame, zero_cols: list, n_bins: int = 5
+) -> pd.DataFrame:
+    df = df.drop(columns=zero_cols)
+    df = df.drop(columns="era").rank(pct=True).assign(era=df["era"])
+    df = (
+        df.drop(columns=["era"])
+        .apply(lambda col: pd.cut(col, bins=n_bins, labels=list(range(n_bins))))
+        .assign(era=df["era"])
+    )
+    return df
+
+
 def generate_predictions(features: pd.DataFrame, model_path: Path) -> pd.Series:
     if str(model_path).endswith(".txt"):
         model = lgb.Booster(model_file=model_path)
