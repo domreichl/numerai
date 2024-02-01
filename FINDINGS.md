@@ -36,3 +36,6 @@
     - The best way to process autoencodings is binning percentage ranks (significantly better than raw encodings or percentage ranks directly).
         - How to rank before binning: Ranking features over all rows is better (for the best-performing model) than over rows grouped by era.
     - Training with 'relu' for latent space activation was default; with 'tanh' or 'sigmoid', the loss failed to decrease during training.
+    - Performance:
+        - When ensembling lgb models trained on autoencoded features, a simple ensemble over era bins outperforms all target ensembles.
+        - CORR is lower for ensembles based on autoencoded features, but MMC significantly higher.
