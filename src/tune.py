@@ -8,17 +8,31 @@ from utils.config import Config
 from utils.data import load_train_data, split_df_into_bins, split_train_test, split_x_y
 
 
+autoenc = False
 results_lst = []
 cfg = Config()
 dfs = split_df_into_bins(
     load_train_data(cfg.data_dir, cfg.features, cfg.targets), cfg.era_bins
 )
 
+if autoenc:
+    print("Loading autoencoded features")
+    x_lst = split_df_into_bins(
+        pd.read_parquet(cfg.results_dir / "autoenc/train_deep_128_bs512_post.parquet"),
+        cfg.era_bins,
+    )
+
 for i, df in enumerate(dfs):
     print(f"\n{'*'*13}\n{'*'*5} {i} {'*'*5}\n{'*'*13}\n")
     (x_train, y_train), (x_test, y_test) = map(split_x_y, split_train_test(df))
     print(x_train.shape, y_train.shape)
     print(x_test.shape, y_test.shape)
+
+    if autoenc:
+        x_train, x_test = split_train_test(x_lst[0])
+        del x_train["era"], x_test["era"]
+        print(x_train.shape, y_train.shape)
+        print(x_test.shape, y_test.shape)
 
     def objective(trial) -> float:
         model = lgb.LGBMRegressor(

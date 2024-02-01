@@ -4,9 +4,13 @@ from utils.config import Config
 from utils.prediction import evaluate_predictions
 
 
+autoenc = False
 results = []
 cfg = Config()
-preds = pd.read_csv(cfg.base_dir / f"y_pred.csv")
+if autoenc:
+    preds = pd.read_csv(cfg.models_dir / f"base/autoenc/y_pred.csv")
+else:
+    preds = pd.read_csv(cfg.base_dir / f"y_pred.csv")
 pred_cols = [col for col in preds.columns if col.startswith("lgb")]
 ensembles = {
     "main_target": ["cyrus"],
