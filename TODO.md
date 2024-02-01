@@ -1,7 +1,8 @@
 ### Next Steps
-1. tune+build+evaluate real ensembles based on autoencoded features
-2. build+release prod model based on autoencoded features
-3. delete v4.3/numpy
+1. WISIGERNO_AUTOENC
+    [ ] prod_predict.py
+    [ ] upload model
+2. delete v4.3/numpy
 
 ### Next
 1. train & test my best model on the feature set from the forum

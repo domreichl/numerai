@@ -10,16 +10,16 @@ data_files:
   - live_benchmark_models.parquet
   - live_example_preds.csv
 era_bins: 6
-feature_set: medium
+feature_set: small
 targets:
-  # - cyrus
-  - xerxes
-  - caroline
-  - echo
+  - cyrus
+  # - xerxes
+  # - caroline
+  # - echo
 base_params:
   n_estimators: 500
-  max_depth: 5
-  num_leaves: 31
+  max_depth: 7
+  num_leaves: 21
   learning_rate: 0.02
   colsample_bytree: 0.1
-model_name: WISIGERNO_TE3
+model_name: WISIGERNO_AUTOENC
