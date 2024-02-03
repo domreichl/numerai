@@ -1,5 +1,7 @@
 from utils.config import Config
-from utils.data import download_data
+from utils.data import download_data, save_latest_eras
 
 
-download_data(Config().data_files)
+cfg = Config()
+download_data(cfg.data_files)
+save_latest_eras(cfg.data_dir)

@@ -55,6 +55,14 @@ def impute_missing(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def save_latest_eras(data_dir: Path, n_eras: int = 10) -> None:
+    val = pd.read_parquet(data_dir / "validation_int8.parquet")
+    val = val[val["data_type"] != "test"]
+    val = val[val["era"].isin(val["era"].unique()[-n_eras:])]
+    val = val.join(load_numerai_meta_model(data_dir)).reset_index()
+    val.drop(columns=["data_type"]).to_parquet(data_dir / "latest_eras.parquet")
+
+
 def load_numerai_meta_model(data_dir: Path) -> pd.DataFrame:
     return pd.read_parquet(data_dir / "meta_model.parquet")["numerai_meta_model"]
 
