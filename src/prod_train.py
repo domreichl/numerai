@@ -1,8 +1,13 @@
+import sys
 import pandas as pd
 import lightgbm as lgb
+from tensorflow import keras
 
 from utils.config import Config
 from utils.data import download_data, load_full_data, split_df_into_bins, split_x_y
+
+assert sys.version_info.major == 3
+assert sys.version_info.minor == 10
 
 autoenc = True
 cfg = Config()
@@ -10,10 +15,15 @@ cfg.prod_dir.mkdir()
 
 if autoenc:
     print("Loading autoencoded features")
+    suffix = "deep_128_bs512"
     x_lst = split_df_into_bins(
-        pd.read_parquet(cfg.results_dir / "autoenc/prod_deep_128_bs512_post.parquet"),
+        pd.read_parquet(cfg.results_dir / f"autoenc/prod_{suffix}_post.parquet"),
         cfg.era_bins,
     )
+    autoencoder = keras.models.load_model(
+        cfg.models_dir / f"autoencoders/prod_{suffix}"
+    )
+    autoencoder.encoder.save(cfg.prod_dir / "autoencoder.keras")
 else:
     download_data(cfg.data_files)
 

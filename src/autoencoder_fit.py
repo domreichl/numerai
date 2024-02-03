@@ -4,31 +4,7 @@ import tensorflow as tf
 from tensorflow import keras
 
 from utils.config import Config
-
-
-class Autoencoder(keras.Model):
-    def __init__(self, n_features, latent_space_size, depth):
-        super(Autoencoder, self).__init__()
-        self.n_features = n_features
-        encoder = [keras.layers.Dense(n_features, activation="relu")]
-        decoder = []
-        if depth == "shallow":
-            pass
-        elif depth == "deep":
-            encoder.append(keras.layers.Dense(n_features // 2, activation="relu"))
-            decoder.append(keras.layers.Dense(n_features // 2, activation="relu"))
-        else:
-            raise Exception(f"Unknown depth: {depth}")
-        encoder.append(keras.layers.Dense(latent_space_size, activation="relu"))
-        decoder.append(keras.layers.Dense(n_features, activation="sigmoid"))
-        self.encoder = keras.Sequential(encoder)
-        self.decoder = keras.Sequential(decoder)
-
-    def call(self, x):
-        x.set_shape((None, self.n_features))
-        encoded = self.encoder(x)
-        decoded = self.decoder(encoded)
-        return decoded
+from models.autoencoder import Autoencoder
 
 
 def sample_batch_from_era(path, batch_size):

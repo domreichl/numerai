@@ -10,7 +10,7 @@ data_files:
   - live_benchmark_models.parquet
   - live_example_preds.csv
 era_bins: 6
-feature_set: small
+feature_set: all
 targets:
   - cyrus
   # - xerxes
