@@ -1,10 +1,4 @@
 ### Next Steps
-1. WISIGERNO_AUTOENC
-    [ ] prod_predict.py
-    [ ] upload model
-2. delete v4.3/numpy
-
-### Next
 1. train & test my best model on the feature set from the forum
     - https://forum.numer.ai/t/shatteredxs-improved-compact-feature-set-225-features-for-v4-3-midnight-data/6982/8
 
