@@ -5,5 +5,5 @@ from utils.data import load_live_data
 
 
 cfg = Config()
-predict = pd.read_pickle(cfg.models_dir / "prod/20240203/WISIGERNO_AUTOENC.pkl")
+predict = pd.read_pickle(cfg.models_dir / "prod/20240206/WISIGERNO_SHX_TE4.pkl")
 print(predict(load_live_data(cfg.data_dir, cfg.features)))

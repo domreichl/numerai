@@ -9,7 +9,7 @@ from utils.data import download_data, load_full_data, split_df_into_bins, split_
 assert sys.version_info.major == 3
 assert sys.version_info.minor == 10
 
-autoenc = True
+autoenc = False
 cfg = Config()
 cfg.prod_dir.mkdir()
 

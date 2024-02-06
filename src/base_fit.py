@@ -5,7 +5,7 @@ from utils.config import Config
 from utils.data import load_train_data, split_df_into_bins, split_x_y
 
 
-autoenc = True
+autoenc = False
 cfg = Config()
 dfs = split_df_into_bins(
     load_train_data(cfg.data_dir, cfg.features, cfg.targets), cfg.era_bins

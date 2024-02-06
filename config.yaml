@@ -9,16 +9,16 @@ data_files:
   - live_int8.parquet
   - live_benchmark_models.parquet
 era_bins: 6
-feature_set: all
+feature_set: shatteredx
 targets:
   - cyrus
-  # - xerxes
-  # - caroline
-  # - echo
+  - xerxes
+  - caroline
+  - echo
 base_params:
   n_estimators: 500
   max_depth: 7
   num_leaves: 21
   learning_rate: 0.02
   colsample_bytree: 0.1
-model_name: WISIGERNO_AUTOENC
+model_name: WISIGERNO_SHX_TE4

@@ -1,10 +1,10 @@
-import yaml, json
+import csv, yaml, json
 import datetime as dt
 from pathlib import Path
 
 
 class Config:
-    def __init__(self):
+    def __init__(self, feature_set=None):
         cfg = load_yaml_file("config.yaml")
 
         # DATA
@@ -13,10 +13,19 @@ class Config:
         self.data_files = [self.data_version + "/" + f for f in cfg["data_files"]]
 
         # FEATURES & TARGETS
-        self.feature_set = cfg["feature_set"]
-        with open(self.data_dir / "features.json") as feature_file:
-            feature_metadata = json.load(feature_file)
-        self.features = list(feature_metadata["feature_sets"][self.feature_set])
+        if feature_set:
+            self.feature_set = feature_set
+        else:
+            self.feature_set = cfg["feature_set"]
+        if self.feature_set in ["small", "medium", "all"]:
+            with open(self.data_dir / "features.json") as feature_file:
+                feature_metadata = json.load(feature_file)
+                self.features = list(feature_metadata["feature_sets"][self.feature_set])
+        else:
+            with open(
+                self.data_dir / f"features_{self.feature_set}.csv"
+            ) as feature_file:
+                self.features = [row[0] for row in csv.reader(feature_file)]
         self.target_names = cfg["targets"]
         self.targets = [f"target_{name}_v4_20" for name in self.target_names]
 

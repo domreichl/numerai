@@ -1,4 +1,3 @@
-import os
 import pandas as pd
 
 from utils.config import Config
@@ -6,9 +5,8 @@ from utils.data import split_x_y
 from utils.prediction import evaluate_predictions
 
 
-cfg = Config()
-assert cfg.feature_set == "all"
-predict = pd.read_pickle(cfg.models_dir / "prod/20240203/WISIGERNO_AUTOENC.pkl")
+metrics = []
+cfg = Config(feature_set="all")
 x, y = split_x_y(
     pd.read_parquet(
         cfg.data_dir / "latest_eras.parquet",
@@ -16,6 +14,10 @@ x, y = split_x_y(
     )
 )
 y.rename(columns={"target_cyrus_v4_20": "target"}, inplace=True)
-y["prediction"] = predict(x)["prediction"]
-metrics = evaluate_predictions(y)
+for model in ["20240203/WISIGERNO_AUTOENC.pkl", "20240206/WISIGERNO_SHX_TE4.pkl"]:
+    predict = pd.read_pickle(cfg.models_dir / f"prod/{model}")
+    y["prediction"] = predict(x)["prediction"]
+    metrics.append(evaluate_predictions(y).assign(model=model))
+metrics = pd.concat(metrics, ignore_index=True)
+metrics = metrics[["model", "corr_mean", "corr_sharpe", "mmc_mean", "mmc_sharpe"]]
 print(metrics)
