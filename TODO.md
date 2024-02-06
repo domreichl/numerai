@@ -1,7 +1,3 @@
-### Next Steps
-1. train & test my best model on the feature set from the forum
-    - https://forum.numer.ai/t/shatteredxs-improved-compact-feature-set-225-features-for-v4-3-midnight-data/6982/8
-
 ### Further Ideas
 1. experiment with the 8 feature groups (1226 features, 35-290 per group) 
 2. add *_benchmark_models.parquet as features (warning: this will likely decrease MMC)
