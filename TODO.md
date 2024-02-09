@@ -3,6 +3,13 @@
 2. experiment with the 8 feature groups (1226 features, 35-290 per group)
 
 ### Further Ideas
+0. [only if WISIGERNO_AUTOENC starts performing better] more autoencoders with latent_space_size=128
+    - features
+        [ ] shatteredx
+        [ ] intersection(shatteredx, medium, small)
+    - depth
+        [ ] deep
+        [ ] very deep
 1. ideas from book:
     - numerai_corr as loss for LGB/XGB/StackingNet (pp.136-139)
 2. feature neutralization
