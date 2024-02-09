@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 
 from utils.config import Config
@@ -14,10 +15,16 @@ x, y = split_x_y(
     )
 )
 y.rename(columns={"target_cyrus_v4_20": "target"}, inplace=True)
-for model in ["20240203/WISIGERNO_AUTOENC.pkl", "20240206/WISIGERNO_SHX_TE4.pkl"]:
-    predict = pd.read_pickle(cfg.models_dir / f"prod/{model}")
-    y["prediction"] = predict(x)["prediction"]
-    metrics.append(evaluate_predictions(y).assign(model=model))
+for prod_dir in os.listdir(cfg.models_dir / "prod"):
+    if int(prod_dir) < 20240203:
+        continue
+    for file in os.listdir(cfg.models_dir / "prod" / prod_dir):
+        if file.endswith(".pkl"):
+            model = f"{prod_dir}/{file}"
+            print(f"Evaluating {model}")
+            predict = pd.read_pickle(cfg.models_dir / f"prod/{model}")
+            y["prediction"] = predict(x)["prediction"]
+            metrics.append(evaluate_predictions(y).assign(model=model))
 metrics = pd.concat(metrics, ignore_index=True)
 metrics = metrics[["model", "corr_mean", "corr_sharpe", "mmc_mean", "mmc_sharpe"]]
 print(metrics)
