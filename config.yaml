@@ -9,7 +9,7 @@ data_files:
   - live_int8.parquet
   - live_benchmark_models.parquet
 era_bins: 6
-feature_set: shatteredx
+feature_set: small_medium_shatteredx
 targets:
   - cyrus
   - xerxes
