@@ -1,0 +1,3 @@
+feature,depth,latent_space_size,batch_size,mse
+small_medium_shatteredx,deep,128,512,0.0447
+small_medium_shatteredx,deepest,128,512,0.0447

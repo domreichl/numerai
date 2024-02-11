@@ -6,14 +6,14 @@ from utils.prediction import process_encodings
 prod = False
 cfg = Config()
 depth = "deep"
-latent_space_size = 128
 batch_size = 512
-results_dir = cfg.results_dir / "autoenc"
+latent_space_size = 128
+results_dir = cfg.results_dir / "autoenc" / cfg.feature_set
 suffix = f"{depth}_{latent_space_size}_bs{batch_size}"
 if prod:
     suffix = "prod_" + suffix
 
-with open(cfg.results_dir / f"autoenc/zerocols_{suffix}.txt", "r") as f:
+with open(results_dir / f"zerocols_{suffix}.txt", "r") as f:
     zero_cols = f.read().splitlines()
 
 if prod:
