@@ -1,0 +1,17 @@
+features,depth,latent_space_size,batch_size,mse
+all,shallow,32,128,0.0887
+all,shallow,64,128,0.0743
+all,shallow,128,128,0.0651
+all,shallow,256,128,0.0512
+all,shallow,512,128,0.0381
+all,deep,32,128,0.0838
+all,deep,64,128,0.077
+all,deep,128,128,0.0635
+all,deep,256,128,0.0625
+all,deep,512,128,0.0585
+all,shallow,512,64,0.0382
+all,shallow,512,256,0.0342
+all,shallow,512,512,0.0354
+all,deep,128,256,0.0675
+all,deep,128,512,0.0648
+all,deep,128,1024,0.064
