@@ -2,7 +2,8 @@ import pandas as pd
 import lightgbm as lgb
 
 from utils.config import Config
-from utils.data import load_train_data, load_test_data, split_x_y, split_df_into_bins
+from utils.data import load_full_data, split_train_test, split_x_y, split_df_into_bins
+from utils.misc import reduce_mem_usage
 from utils.prediction import evaluate_predictions
 
 
@@ -21,39 +22,32 @@ def fit_eval_lgb_model(cfg, x_train, y_train, x_test, y_test):
 
 
 cfg = Config()
-fit_baseline = False
-results_dir = cfg.results_dir / "autoenc"
+batch_size = 512
+latent_space_size = 128
+results_dir = cfg.results_dir / "autoenc" / cfg.feature_set
 outfile = results_dir / "lgb_evaluation.csv"
 target = "target_cyrus_v4_20"
-x_train_orig, y_train = split_x_y(load_train_data(cfg.data_dir, cfg.features, [target]))
-x_test_orig, y_test = split_x_y(load_test_data(cfg.data_dir, cfg.features, [target]))
+train, test = split_train_test(
+    reduce_mem_usage(load_full_data(cfg.data_dir, [], [target]))
+)
+_, y_train = split_x_y(train)
+_, y_test = split_x_y(test)
 y_test = y_test[["id", "era", "numerai_meta_model", target]].rename(
     columns={target: "target"}
 )
 
 results = []
-if fit_baseline:
-    assert cfg.feature_set == "small"
+for depth in ["deepest"]:  # ["shallow", "deep", "deepest"]:
+    suffix = f"{depth}_{latent_space_size}_bs{batch_size}_post.parquet"
+    x_train = pd.read_parquet(results_dir / f"train_{suffix}")
+    x_test = pd.read_parquet(results_dir / f"test_{suffix}")
     results.append(
-        fit_eval_lgb_model(cfg, x_train_orig, y_train, x_test_orig, y_test).assign(
-            features=cfg.feature_set, depth="", batch_size=None
+        fit_eval_lgb_model(cfg, x_train, y_train, x_test, y_test).assign(
+            depth=depth,
+            features=str(latent_space_size),
+            batch_size=batch_size,
         )
     )
-del x_train_orig, x_test_orig
-
-for depth in ["shallow", "deep"]:
-    for latent_space_size in [32, 64, 128, 256, 512]:
-        for batch_size in [32, 64, 128, 256, 512]:
-            suffix = f"{depth}_{latent_space_size}_bs{batch_size}_post.parquet"
-            x_train = pd.read_parquet(results_dir / f"train_{suffix}")
-            x_test = pd.read_parquet(results_dir / f"test_{suffix}")
-            results.append(
-                fit_eval_lgb_model(cfg, x_train, y_train, x_test, y_test).assign(
-                    depth=depth,
-                    features=str(latent_space_size),
-                    batch_size=batch_size,
-                )
-            )
 
 results = pd.concat(results)
 if outfile.exists():

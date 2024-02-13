@@ -1,11 +1,3 @@
-## Next Steps
-0. more autoencoders (deep & deepest) with latent_space_size=128 with small_medium_shatteredx features
-    [x] fit
-    [x] predict
-    [x] eval
-    [ ] postprocess
-    [ ] lgb
-
 ### Feature Engineering & Selection
 - cluster analyses of features & targets (also don't forget feature_stats)
 - experiment with the 8 feature groups (1226 features, 35-290 per group)

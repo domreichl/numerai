@@ -40,3 +40,6 @@
         - When ensembling lgb models trained on autoencoded features, a simple ensemble over era bins outperforms all target ensembles.
         - CORR is lower for ensembles based on autoencoded features, but MMC significantly higher.
     - Release: It's important to only use the encoder model (keras.Sequential) and not the whole custom class (Autoencoder) for pickling and uploading to Numerai.
+    - Addendum:
+        - The "deepest" architecture with 2 additional hidden layer performs significantly worse than any "deep" model.
+        - Using features "small_medium_shattered" (the union of feature sets "small", "medium", and "shatteredx") produces worse results than training on "all" features.
