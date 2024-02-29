@@ -21,6 +21,9 @@ if autoenc:
 for target, target_name in zip(cfg.targets, cfg.target_names):
     print(f"Fitting models for {target}")
     for i, df_train in enumerate(dfs):
+        if i not in cfg.selected_bins_idx:
+            print(f"Skipping era bin {i}")
+            continue
         x_train, y_train = split_x_y(df_train)
         if autoenc:
             x_train = x_lst[i].drop(columns=["era"])

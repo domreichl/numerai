@@ -32,6 +32,9 @@ dfs = split_df_into_bins(
 )
 
 for i, df in enumerate(dfs):
+    if i not in cfg.selected_bins_idx:
+        print(f"Skipping era bin {i}")
+        continue
     x_train, y_train = split_x_y(df)
     if autoenc:
         x_train = x_lst[i].drop(columns=["era"])

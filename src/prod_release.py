@@ -10,10 +10,10 @@ assert cloudpickle.__version__ == "2.2.1"
 
 DATA_DIR = "/home/dom/Projects/numerai/v4.3"
 FEATURE_SET = "shatteredx"
-PROD_DIR = "/home/dom/Projects/numerai/models/prod/20240206"
-ERA_BINS = 6
-TARGET_NAMES = ["cyrus", "xerxes", "caroline", "echo"]
-MODEL_NAME = "WISIGERNO_SHX_TE4"
+PROD_DIR = "/home/dom/Projects/numerai/models/prod/20240229"
+ERA_BINS = range(2, 6)
+TARGET_NAMES = ["xerxes", "caroline", "echo", "cyrus"]
+MODEL_NAME = f"WISIGERNO_SHX_TE{len(TARGET_NAMES)}_T1ST"
 
 if FEATURE_SET in ["small", "medium", "all"]:
     with open(f"{DATA_DIR}/features.json") as feature_file:
@@ -27,19 +27,19 @@ else:
 #     ZERO_COLS = [int(col) for col in f.read().splitlines()]
 
 # base_models = [
-#     lgb.Booster(model_file=f"{PROD_DIR}/lgb{i}_cyrus.txt") for i in range(ERA_BINS)
+#     lgb.Booster(model_file=f"{PROD_DIR}/lgb{i}_cyrus.txt") for i in ERA_BINS
 # ]
 # autoencoder = keras.models.load_model(f"{PROD_DIR}/autoencoder.keras")
 
 
-# models = [
-#     [lgb.Booster(model_file=f"{PROD_DIR}/lgb{i}_{tn}.txt") for tn in TARGET_NAMES]
-#     for i in range(ERA_BINS)
-# ] # targets first
 models = [
-    [lgb.Booster(model_file=f"{PROD_DIR}/lgb{i}_{tn}.txt") for i in range(ERA_BINS)]
-    for tn in TARGET_NAMES
-]  # bins_first
+    [lgb.Booster(model_file=f"{PROD_DIR}/lgb{i}_{tn}.txt") for tn in TARGET_NAMES]
+    for i in ERA_BINS
+]  # targets first
+# models = [
+#     [lgb.Booster(model_file=f"{PROD_DIR}/lgb{i}_{tn}.txt") for i in ERA_BINS]
+#     for tn in TARGET_NAMES
+# ]  # bins_first
 
 
 def predict(live_features: pd.DataFrame) -> pd.DataFrame:

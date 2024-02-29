@@ -72,6 +72,9 @@ def load_live_data(data_dir: Path, features: list[str]) -> pd.DataFrame:
 
 
 def split_df_into_bins(df: pd.DataFrame, n_bins: int) -> list[pd.DataFrame]:
+    # bins = np.array_split(df["era"].unique(), n_bins)
+    # for i, bin in enumerate(bins):
+    #     print(f"BIN{i}: {bin.min()}, {bin.max()}")
     return [
         df[df["era"].isin(era_bin)]
         for era_bin in np.array_split(df["era"].unique(), n_bins)

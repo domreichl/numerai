@@ -31,6 +31,7 @@ class Config:
 
         # PARAMETERS
         self.era_bins = cfg["era_bins"]
+        self.selected_bins_idx = cfg["selected_bins_idx"]
         self.base_params = cfg["base_params"]
         self.tuning_params = load_yaml_file("tuning.yaml")
         self.tuning_base_params = self.tuning_params["base_params"]
@@ -45,7 +46,6 @@ class Config:
             / "prod"
             / "".join(str(dt.datetime.today().date()).split("-"))
         )
-        self.model_name = cfg["model_name"]
 
 
 def load_yaml_file(file_name: str) -> dict:

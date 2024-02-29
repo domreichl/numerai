@@ -12,7 +12,7 @@ ensembles = {
     "top4_targets": ["cyrus", "xerxes", "caroline", "echo"],
 }
 
-for features in ["medium", "autoenc", "shatteredx"]:
+for features in ["medium", "shatteredx"]:  # , "autoenc", "shatteredx"]:
     current_results = []
     preds = pd.read_csv(cfg.models_dir / f"base/{features}/y_pred.csv")
     eras = f"{str(preds['era'].min()).zfill(4)}-{str(preds['era'].max()).zfill(4)}"
@@ -87,6 +87,8 @@ metrics = evaluate_predictions(preds).assign(
 results.append(metrics.assign(features="benchmark", eras=eras))
 
 results = pd.concat(results).assign(
-    era_bins=cfg.era_bins, data_version=cfg.data_version
+    era_bins=cfg.era_bins,
+    selected_bins="-".join([str(idx) for idx in cfg.selected_bins_idx]),
+    data_version=cfg.data_version,
 )
 results.to_csv(cfg.results_dir / "evaluation.csv", index=False)

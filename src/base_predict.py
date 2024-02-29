@@ -21,6 +21,9 @@ for target, target_name in zip(cfg.targets, cfg.target_names):
     print(f"Generating predictions for {target}")
     y_pred = []
     for i in range(cfg.era_bins):
+        if i not in cfg.selected_bins_idx:
+            print(f"Skipping era bin {i}")
+            continue
         if autoenc:
             model_file = cfg.models_dir / f"base/autoenc/lgb{i}_{target_name}.txt"
         else:

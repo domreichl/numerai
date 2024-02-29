@@ -18,10 +18,13 @@
         - Target value = NaN in 0.5% of cases -> negligible -> just use the mode for imputation
 3. Number of era_bins:
     - The optimal number of era_bins is 6 (see results/evaluation_era_bins).
+    - This finding has been replicated when testing with increased n_estimators & subselecting bins-specific models: 6 remains optimal.
+    - New finding (2024/02/28): ensembling only the models for era_bins idx 2-5 (while dropping idx 0+1) significantly increases performance compared to keeping all and compared to alternative model subsets (ensemble compilations).
 4. Features:
     - see find_top_target.ipynb
     - Training on 'medium' is significantly better than on 'small'.
     - Ensembling on 'medium' alone is better than on an ensemble of 'medium' and 'small' combined.
+    - Feature set 'shatteredx' significantly outperforms 'medium' features.
 5. Targets:
     - see find_top_target.ipynb
     - The best target ensemble combines 4 top targets (cyrus, xerxes, caroline, and echo).
@@ -29,6 +32,7 @@
 6. Ensembling Order:
     - Is it better to (a) ensemble everything at once (super-ensemble) or (b) first over eras, then over targets or (c) first over targets, then over eras?
     - The difference is very small, but the raking of ordering methods is: (c) > (a) > (b), so ensemble over targets first.
+    - Averaging without ranking at the first ensembling step slightly decreases performance scores.
 7. Autoencoder:
     - When comparing 1 vs. 3 hidden layers (shallow vs. deep) and a latent space size of {32, 64, 128, 256, 512}
         - The lowest training & validation MSE is achieved by a shallow network with latent space size 512, trained with batch size 256.
@@ -43,3 +47,5 @@
     - Addendum:
         - The "deepest" architecture with 2 additional hidden layer performs significantly worse than any "deep" model.
         - Using features "small_medium_shattered" (the union of feature sets "small", "medium", and "shatteredx") produces worse results than training on "all" features.
+8. Hyperparameters:
+    - Increasing n_estimators from 500 to 2000 to 5000 significantly improves base model performance, but 10k is worse than 5k.

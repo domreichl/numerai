@@ -4,3 +4,8 @@ corr_mean,corr_std,corr_sharpe,corr_max_drawdown,mmc_mean,mmc_std,mmc_sharpe,mmc
 0.01644,0.02027,0.81106,0.15252,0.00515,0.00913,0.56448,0.03298,WISIGERNO_TE3,prod/20240120/WISIGERNO_TE3.pkl,target ensemble over 3 targets (xerxes/caroline/echo),targets_first,medium,6,v4.3
 0.01272,0.01589,0.80058,0.10638,0.00673,0.01001,0.67202,0.05093,WISIGERNO_AUTOENC,prod/20240201/WISIGERNO_AUTOENC.pkl,base ensemble over era_bins with autoencoded features,simple,autoenc,6,v4.3
 0.01639,0.02049,0.79968,0.19329,0.00737,0.01383,0.53252,0.12605,WISIGERNO_SHX_TE4,prod/20240206/WISIGERNO_SHX_TE4.pkl,target ensemble over 4 targets (cyrus/xerxes/caroline/echo),bins_first,shatteredx,6,v4.3
+0.02085,0.01873,1.11358,0.07396,0.01352,0.01319,1.02499,0.03331,WISIGERNO_SHX_TE4_B1ST,prod/20240229/WISIGERNO_SHX_TE4_B1ST.pkl,like WISIGERNO_SHX_TE4 but with selected_bins_idx=2-3-4-5 and n_estimators=5k,bins_first,shatteredx,6,v4.3
+0.02091,0.01881,1.11183,0.074,0.01355,0.01327,1.02155,0.03343,WISIGERNO_SHX_TE4_T1ST,prod/20240229/WISIGERNO_SHX_TE4_T1ST.pkl,like WISIGERNO_SHX_TE4_B1ST but with targets ensembled first,targets_first,shatteredx,6,v4.3
+0.02108,0.01868,1.12822,0.07419,0.01364,0.01328,1.02734,0.03561,WISIGERNO_SHX_TE3_B1ST,prod/20240229/WISIGERNO_SHX_TE3_B1ST.pkl,like WISIGERNO_SHX_TE4_B1ST but without models trained on main target,bins_first,shatteredx,6,v4.3
+0.02116,0.01876,1.12782,0.07287,0.01369,0.01334,1.02557,0.03452,WISIGERNO_SHX_TE3_T1ST,prod/20240229/WISIGERNO_SHX_TE3_T1ST.pkl,like WISIGERNO_SHX_TE3_B1ST but with targets ensembled first,targets_first,6,2-3-4-5,v4.3
+0.01684,0.02047,0.82293,0.16972,0.00704,0.01195,0.58878,0.04687,benchmark,none,v43_lgbm_cyrus20,simple,unknown,1,v4.3
