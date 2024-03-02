@@ -1,10 +1,6 @@
 ### Next Steps
-1. dimensionality reduction:
-    [ ] autoencoder -> lgbm with n_estimators=5000 & selected_bins_idx=2-3-4-5
-    [ ] autoencoder -> pca -> neuralnet / lgbm
-    [ ] autoencoder -> pca -> hdbscan -> lgbm per cluster -> ensembling over clusters
-2. CatBoost
-3. compare prod performances for all models: rounds 664-668 (prod_performance.csv) vs. era 1099 (latest_eras.parquet)
+1. CatBoost
+2. compare prod performances for all models: rounds 664-668 (prod_performance.csv) vs. era 1099 (latest_eras.parquet)
 
 ### Models & Ensembles
 - ensembling over {LightGBM, XGBoost, HistGradientBoosting, CatBoost}

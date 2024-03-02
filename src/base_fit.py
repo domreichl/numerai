@@ -2,20 +2,29 @@ import pandas as pd
 import lightgbm as lgb
 
 from utils.config import Config
-from utils.data import load_train_data, split_df_into_bins, split_x_y
+from utils.data import load_train_data, split_df_into_bins, split_x_y, load_full_data
 
 
 autoenc = False
 cfg = Config()
-dfs = split_df_into_bins(
-    load_train_data(cfg.data_dir, cfg.features, cfg.targets), cfg.era_bins
-)
+
 
 if autoenc:
+    assert cfg.feature_set == "all"
     print("Loading autoencoded features")
     x_lst = split_df_into_bins(
-        pd.read_parquet(cfg.results_dir / "autoenc/train_deep_128_bs512_post.parquet"),
+        pd.read_parquet(
+            cfg.results_dir
+            / f"autoenc/{cfg.feature_set}/train_deep_128_bs512_post.parquet"
+        ),
         cfg.era_bins,
+    )
+    df = load_full_data(cfg.data_dir, [], cfg.targets)
+    df = df[df["era"].isin([str(era).zfill(4) for era in range(1, 986)])]
+    dfs = split_df_into_bins(df, cfg.era_bins)
+else:
+    dfs = split_df_into_bins(
+        load_train_data(cfg.data_dir, cfg.features, cfg.targets), cfg.era_bins
     )
 
 for target, target_name in zip(cfg.targets, cfg.target_names):

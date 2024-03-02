@@ -5,7 +5,7 @@ from utils.prediction import process_encodings
 
 prod = False
 cfg = Config()
-depth = "deepest"
+depth = "deep"
 batch_size = 512
 latent_space_size = 128
 results_dir = cfg.results_dir / "autoenc" / cfg.feature_set

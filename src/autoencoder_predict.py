@@ -8,7 +8,7 @@ from utils.config import Config
 prod = False
 cfg = Config()
 batch_size = 512
-latest_era = 1095
+latest_era = 1098
 latent_space_size = 128
 data_dir = cfg.data_dir / "numpy"
 models_dir = cfg.models_dir / "autoencoders" / cfg.feature_set
@@ -21,7 +21,7 @@ if prod:
     for era in range(1, latest_era + 1):
         print("Processing era", era)
         infile = f"era_{str(era).zfill(4)}.npy"
-        enc = model.encoder(np.load(data_dir / "full" / infile))
+        enc = model.encoder(np.load(data_dir / infile))
         dfs.append(pd.DataFrame(enc).assign(era=era))
     dfs = pd.concat(dfs)
     dfs.to_parquet(results_dir / f"{suffix}.parquet", index=False)
@@ -30,9 +30,10 @@ if prod:
     with open(results_dir / f"zerocols_{suffix}.txt", "w") as f:
         [f.write(f"{line}\n") for line in zero_cols]
 else:
+    # WARNING: hardcoding the eras here is problematic downstream -> use split_train_test function instead!
     train_eras = list(range(1, 986))
     test_eras = list(range(990, latest_era + 1))
-    for depth in ["shallow", "deep", "deepest"]:
+    for depth in ["deep"]:
         suffix = f"{depth}_{latent_space_size}_bs{batch_size}"
         model = keras.models.load_model(models_dir / suffix)
         for eras, split in zip([train_eras, test_eras], ["train", "test"]):
@@ -40,7 +41,7 @@ else:
             for era in eras:
                 print("Processing era", era)
                 infile = f"era_{str(era).zfill(4)}.npy"
-                enc = model.encoder(np.load(data_dir / split / infile))
+                enc = model.encoder(np.load(data_dir / infile))
                 dfs.append(pd.DataFrame(enc).assign(era=era))
             dfs = pd.concat(dfs)
             dfs.to_parquet(results_dir / f"{split}_{suffix}.parquet", index=False)
