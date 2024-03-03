@@ -21,4 +21,5 @@ dependencies = [
     "optuna",
     "seaborn",
     "tensorflow-cpu",
+    "catboost",
 ]

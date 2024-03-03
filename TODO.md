@@ -1,16 +1,17 @@
 ### Next Steps
-1. CatBoost
-2. compare prod performances for all models: rounds 664-668 (prod_performance.csv) vs. era 1099 (latest_eras.parquet)
+1. ensembling over {LightGBM, XGBoost, HistGradientBoosting, CatBoost}
+    [ ] all 3 double combinations with LightGBM vs. LightGBM alone
+    [ ] threefold combinations (only if any double combinations surpass LightGBM alone)
+2. tuning of best models from #2 above (only if any models/ensembles are better than the latest lgb ensemble)
+    - broader tuning of 14 hyperparameters (book 254-255) with TPE approach using Optuna (298-299)
 
 ### Models & Ensembles
-- ensembling over {LightGBM, XGBoost, HistGradientBoosting, CatBoost}
 - additional methods for ensembling base+target ensembles (+ the best ensembles from above):
     - weighted averages (book 314-315)
     - blending ensemble with meta-model (book 318-319)
     - stacking ensemble with meta-leraner (book 323-325)
 - Neural networks for tabular competitions (231-234 + 279-280), perhaps using KerasTuner (285-294)
 - numerai_corr as loss for LGB/XGB/StackingNet (book 136-139)
-- broader tuning of 14 hyperparameters (book 254-255) with TPE approach using Optuna (298-299)
 - era boosting: https://forum.numer.ai/t/era-boosted-models/189
 
 ### Feature Engineering & Selection
@@ -31,4 +32,5 @@
         - number of features neutralized: some features might better not be neutralized
 
 ### Numerai
+- compare prod performances for all models: rounds 664-668 (prod_performance.csv) vs. era 1099 (latest_eras.parquet)
 - reanalyze prod performance on resolved model rounds only (once I have 10+ rounds for all models) -> if wildly different, write forum post on eval vs. prod/live performance

@@ -14,6 +14,7 @@ selected_bins_idx:
  - 3
  - 4
  - 5
+algorithm: hgboost
 feature_set: shatteredx
 targets:
   - cyrus

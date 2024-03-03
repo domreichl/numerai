@@ -12,11 +12,18 @@ ensembles = {
     "top4_targets": ["cyrus", "xerxes", "caroline", "echo"],
 }
 
-for features in ["medium", "shatteredx"]:  # , "autoenc", "shatteredx"]:
+for features in ["shatteredx"]:  # , "autoenc", "medium"]:
     current_results = []
-    preds = pd.read_csv(cfg.models_dir / f"base/{features}/y_pred.csv")
+    preds = pd.read_csv(cfg.models_dir / f"base/{features}/y_pred_{cfg.algorithm}.csv")
     eras = f"{str(preds['era'].min()).zfill(4)}-{str(preds['era'].max()).zfill(4)}"
-    pred_cols = [col for col in preds.columns if col.startswith("lgb")]
+    pred_cols = [
+        col
+        for col in preds.columns
+        if col.startswith("lgb")
+        or col.startswith("xgb")
+        or col.startswith("cb")
+        or col.startswith("hgb")
+    ]
     for name, ensemble in ensembles.items():
         ensemble_cols = [col for col in pred_cols if col.split("_")[-1] in ensemble]
 
@@ -91,4 +98,7 @@ results = pd.concat(results).assign(
     selected_bins="-".join([str(idx) for idx in cfg.selected_bins_idx]),
     data_version=cfg.data_version,
 )
-results.to_csv(cfg.results_dir / "evaluation.csv", index=False)
+outfile = cfg.results_dir / "evaluation.csv"
+if outfile.exists():
+    results = pd.concat([pd.read_csv(outfile), results])
+results.to_csv(outfile, index=False)
