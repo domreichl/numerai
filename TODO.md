@@ -1,12 +1,11 @@
 ### Next Steps
-1. ensembling over {LightGBM, XGBoost, HistGradientBoosting, CatBoost}
-    [ ] all 3 double combinations with LightGBM vs. LightGBM alone
-    [ ] threefold combinations (only if any double combinations surpass LightGBM alone)
-2. tuning of best models from #2 above (only if any models/ensembles are better than the latest lgb ensemble)
-    - broader tuning of 14 hyperparameters (book 254-255) with TPE approach using Optuna (298-299)
+1. tuning of LGB+CB ensemble
+    [ ] broader tuning of 14 hyperparameters (book 254-255) with TPE approach using Optuna (298-299)
+2. training of optimum LGB+CB ensemble
+    [ ] retune target ensembling: ablation of models trained on all 20 targets
 
 ### Models & Ensembles
-- additional methods for ensembling base+target ensembles (+ the best ensembles from above):
+- additional ensembling methods:
     - weighted averages (book 314-315)
     - blending ensemble with meta-model (book 318-319)
     - stacking ensemble with meta-leraner (book 323-325)

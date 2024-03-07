@@ -49,3 +49,8 @@
         - Using features "small_medium_shattered" (the union of feature sets "small", "medium", and "shatteredx") produces worse results than training on "all" features.
 8. Hyperparameters:
     - Increasing n_estimators from 500 to 2000 to 5000 significantly improves base model performance, but 10k is worse than 5k.
+9. Ensembles of Algorithms:
+    - see analyze_performance_algoensembles.ipynb
+    - Ensembling LightGBM+CatBoost slightly outperforms LightGBM alone and significantly outperforms all other combinations of algorithms.
+    - The order of ensembling doesn't seem to matter much: continue testing, but perhaps just stick to the "all_at_once" ensembling method in the end.
+    - In these tests, target ensembling mattered: top4_targets > top3_targets > main_target.
