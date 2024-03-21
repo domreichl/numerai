@@ -1,7 +1,5 @@
 ### Next Steps
-1. tuning of LGB+CB ensemble
-    [ ] broader tuning of 14 hyperparameters (book 254-255) with TPE approach using Optuna (298-299)
-2. training of optimum LGB+CB ensemble
+1. optimum LGB+CB ensemble
     [ ] retune target ensembling: ablation of models trained on all 20 targets
 
 ### Models & Ensembles
@@ -12,6 +10,9 @@
 - Neural networks for tabular competitions (231-234 + 279-280), perhaps using KerasTuner (285-294)
 - numerai_corr as loss for LGB/XGB/StackingNet (book 136-139)
 - era boosting: https://forum.numer.ai/t/era-boosted-models/189
+- era splitting:
+    - https://forum.numer.ai/t/era-splitting-re-ignited/7121
+    - https://forum.numer.ai/t/era-splitting-invariant-learning-for-gradient-boosted-decision-trees/6690
 
 ### Feature Engineering & Selection
 - cluster analyses of features & targets (also don't forget feature_stats)

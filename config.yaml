@@ -14,16 +14,38 @@ selected_bins_idx:
  - 3
  - 4
  - 5
-algorithm: hgboost
+algorithm: lightgbm #catboost
 feature_set: shatteredx
 targets:
   - cyrus
   - xerxes
   - caroline
   - echo
+  - tyler
+  - victor
+  - ralph
+  - waldo
+  - sam
+  - alpha
+  - bravo
+  - charlie
+  - delta
+  - jerome
+  - ben
+  - jeremy
+  - teager
+  - agnes
+  - claudia
+  - rowan
 base_params:
-  n_estimators: 5000
-  max_depth: 5
-  num_leaves: 21
-  learning_rate: 0.02
-  colsample_bytree: 0.1
+  lightgbm:
+    n_estimators: 500
+    max_depth: 5
+    num_leaves: 31
+    learning_rate: 0.01
+    colsample_bytree: 0.1
+    min_child_samples: 200
+  catboost:
+    iterations: 350
+    depth: 5
+    learning_rate: 0.05

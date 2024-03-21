@@ -33,7 +33,7 @@ class Config:
         self.era_bins = cfg["era_bins"]
         self.selected_bins_idx = cfg["selected_bins_idx"]
         self.algorithm = cfg["algorithm"]
-        self.base_params = cfg["base_params"]
+        self.base_params = cfg["base_params"][self.algorithm]
         self.tuning_params = load_yaml_file("tuning.yaml")
         self.tuning_base_params = self.tuning_params["base_params"]
 

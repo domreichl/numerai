@@ -33,7 +33,7 @@ for target, target_name in zip(cfg.targets, cfg.target_names):
             model.fit(x_train, y_train[target])
             model.save_model(cfg.base_dir / f"xgb{i}_{target_name}.txt")
         elif cfg.algorithm == "catboost":
-            model = CatBoostRegressor(iterations=100, depth=5, learning_rate=0.5)
+            model = CatBoostRegressor(**cfg.base_params)
             train_pool = Pool(x_train, y_train[target], cat_features=list(range(5)))
             model.fit(train_pool)
             model.save_model(cfg.base_dir / f"cb{i}_{target_name}.txt")
