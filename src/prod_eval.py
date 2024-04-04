@@ -16,7 +16,7 @@ x, y = split_x_y(
 )
 y.rename(columns={"target_cyrus_v4_20": "target"}, inplace=True)
 for prod_dir in os.listdir(cfg.models_dir / "prod"):
-    if int(prod_dir) < 20240329:
+    if int(prod_dir) < 20240404:
         continue
     for file in os.listdir(cfg.models_dir / "prod" / prod_dir):
         if file.endswith(".pkl"):

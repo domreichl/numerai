@@ -10,9 +10,9 @@ assert cloudpickle.__version__ == "2.2.1"
 
 DATA_DIR = "/home/dom/Projects/numerai/v4.3"
 FEATURE_SET = "shatteredx"
-PROD_DIR = "/home/dom/Projects/numerai/models/prod/20240329"
-TARGET_NAMES = ["xerxes", "rowan", "charlie", "alpha"]
-MODEL_NAME = f"WISIGERNO_TE{len(TARGET_NAMES)}_NEW"
+PROD_DIR = "/home/dom/Projects/numerai/models/prod/20240404"
+TARGET_NAMES = ["xerxes", "rowan", "charlie", "alpha", "cyrus"]
+MODEL_NAME = f"WISIGERNO_TE{len(TARGET_NAMES)}_SKIP"
 
 if FEATURE_SET in ["small", "medium", "all"]:
     with open(f"{DATA_DIR}/features.json") as feature_file:

@@ -30,12 +30,7 @@ cfg = Config()
 #     ensembles[f"top6_except_{excluded}"] = [t for t in top6_targets if t != excluded]
 
 ensembles = {
-    "top4_targets_new": [
-        "xerxes",
-        "alpha",
-        "rowan",
-        "charlie",
-    ]
+    "top4_targets_plus_cyrus": ["xerxes", "alpha", "rowan", "charlie", "cyrus"]
 }
 
 preds = pd.read_csv(cfg.base_dir / "y_pred.csv")
