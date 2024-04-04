@@ -1,0 +1,2 @@
+features,latent_space_size,batch_size,max_epochs,actual_epochs,avg_mse,min_mse,avg_val_mse,min_val_mse,train_eras,test_eras
+all,128,512,100,23,0.0797,0.0761,0.0803,0.0779,0301-1022,1027-1103
