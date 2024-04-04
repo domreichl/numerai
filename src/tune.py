@@ -15,6 +15,14 @@ dfs = split_df_into_bins(
     load_train_data(cfg.data_dir, cfg.features, cfg.targets), cfg.era_bins
 )
 
+hparams = {
+    "n_estimators": [500, 1000, 5000],
+    "max_depth": [5, 7],
+    "num_leaves": [21, 31],
+    "learning_rate": [0.01, 0.02, 0.05],
+    "colsample_bytree": [0.1],
+}
+
 if autoenc:
     print("Loading autoencoded features")
     x_lst = split_df_into_bins(
@@ -55,14 +63,12 @@ for i, df in enumerate(dfs):
 
     study = optuna.create_study(
         direction="maximize",
-        sampler=optuna.samplers.GridSampler(cfg.tuning_base_params),
+        sampler=optuna.samplers.GridSampler(hparams),
     )
     study.optimize(objective)
     results = study.trials_dataframe()
-    results = results[
-        ["params_" + k for k in cfg.tuning_base_params.keys()] + ["value"]
-    ]
-    results.columns = [k for k in cfg.tuning_base_params.keys()] + ["CORR"]
+    results = results[["params_" + k for k in hparams.keys()] + ["value"]]
+    results.columns = [k for k in hparams.keys()] + ["CORR"]
     results.sort_values("CORR", ascending=False, inplace=True)
     results_lst.append(results.assign(bin=i, era_bins=cfg.era_bins))
 

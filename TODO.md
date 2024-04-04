@@ -1,8 +1,41 @@
 ### Next Steps
-1. optimum LGB+CB ensemble
-    [ ] retune target ensembling: ablation of models trained on all 20 targets
+[ ] build & release TE5_SKIP (that includes cyrus model -> for comparison between my eval & actual performance)
+    [ ] also release TE4_SKIP with SKIP_N_ERAS integrated [as a new model!!]
+[ ] refit autoencoders
+    [ ] autoencoder_fit.py @train
+    [ ] autoencoder_uptrain.py (new script) @full
+[ ] reevaluate autoencoder models
+    [ ] autoencoder_fit.py @train
+    [ ] autoencoder_eval.py
+    [ ] autoencoder_predict.py
+    [ ] autoencoder_postprocess.py
+    [ ] @GPU: autoencoder_lgb.py -> autoenc_base_fit.py @top 10 targets
+    [ ] autoenc_base_predict.py
+    [ ] evaluate_target_ensembles.py
+[ ] rebuild prod autoencoder model
+    [ ] autoencoder_fit.py @full
+    [ ] autoencoder_eval.py
+    [ ] autoencoder_predict.py
+    [ ] autoencoder_postprocess.py
+    [ ] @GPU: prod train @top 5 targets
+    [ ] prod_
+    [ ] evaluate_target_ensembles.py
+[ ] refactoring
+    [ ] major refactoring of all scripts
+        - "stage" parameter in config for {"tune", "test", "prod"} to use the right split & specific model folder
+        - scripts should only contain the bare minimum function calls and mlflow tracking
+            - put all else into utils
+            - set even mlflow experiment name automatically using "stage" parameter
+    [ ] list all steps in the table
+    [ ] integrate with DAGSHUB
+    [ ] refactor all scripts
+        - use 
+            -> then I don't need separate scripts for fitting & predicting with models for tuning, evaluation, and prod (but only the parameter change)
+    [ ] pipeline in (a) README or (b) DVC
+        - track top 4 (& top 10) targets over time!
 
 ### Models & Ensembles
+- integration of *_60 targets
 - additional ensembling methods:
     - weighted averages (book 314-315)
     - blending ensemble with meta-model (book 318-319)

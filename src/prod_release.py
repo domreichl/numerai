@@ -10,10 +10,9 @@ assert cloudpickle.__version__ == "2.2.1"
 
 DATA_DIR = "/home/dom/Projects/numerai/v4.3"
 FEATURE_SET = "shatteredx"
-PROD_DIR = "/home/dom/Projects/numerai/models/prod/20240229"
-ERA_BINS = range(2, 6)
-TARGET_NAMES = ["xerxes", "caroline", "echo", "cyrus"]
-MODEL_NAME = f"WISIGERNO_SHX_TE{len(TARGET_NAMES)}_T1ST"
+PROD_DIR = "/home/dom/Projects/numerai/models/prod/20240329"
+TARGET_NAMES = ["xerxes", "rowan", "charlie", "alpha"]
+MODEL_NAME = f"WISIGERNO_TE{len(TARGET_NAMES)}_NEW"
 
 if FEATURE_SET in ["small", "medium", "all"]:
     with open(f"{DATA_DIR}/features.json") as feature_file:
@@ -32,14 +31,7 @@ else:
 # autoencoder = keras.models.load_model(f"{PROD_DIR}/autoencoder.keras")
 
 
-models = [
-    [lgb.Booster(model_file=f"{PROD_DIR}/lgb{i}_{tn}.txt") for tn in TARGET_NAMES]
-    for i in ERA_BINS
-]  # targets first
-# models = [
-#     [lgb.Booster(model_file=f"{PROD_DIR}/lgb{i}_{tn}.txt") for i in ERA_BINS]
-#     for tn in TARGET_NAMES
-# ]  # bins_first
+models = [lgb.Booster(model_file=f"{PROD_DIR}/lgb_{tn}.txt") for tn in TARGET_NAMES]
 
 
 def predict(live_features: pd.DataFrame) -> pd.DataFrame:
@@ -56,24 +48,31 @@ def predict(live_features: pd.DataFrame) -> pd.DataFrame:
     # live_preds.index = live_features.index
     # submission = live_preds[["prediction"]]
 
-    for i, model_lst in enumerate(models):
-        preds = (
-            pd.DataFrame(
-                {
-                    j: model.predict(live_features[FEATURES])
-                    for j, model in enumerate(model_lst)
-                }
-            )
-            .rank(pct=True)
-            .mean(axis=1)
-        )
-        if i == 0:
-            ensemble = preds.reset_index(name=i)
-        else:
-            ensemble[i] = preds
-    ensemble["prediction"] = ensemble.rank(pct=True).mean(axis=1)
-    ensemble.index = live_features.index
-    submission = ensemble[["prediction"]]
+    live_preds = pd.DataFrame(
+        {i: model.predict(live_features[FEATURES]) for i, model in enumerate(models)}
+    )
+    live_preds["prediction"] = live_preds.rank(pct=True).mean(axis=1)
+    live_preds.index = live_features.index
+    submission = live_preds[["prediction"]]
+
+    # for i, model_lst in enumerate(models):
+    #     preds = (
+    #         pd.DataFrame(
+    #             {
+    #                 j: model.predict(live_features[FEATURES])
+    #                 for j, model in enumerate(model_lst)
+    #             }
+    #         )
+    #         .rank(pct=True)
+    #         .mean(axis=1)
+    #     )
+    #     if i == 0:
+    #         ensemble = preds.reset_index(name=i)
+    #     else:
+    #         ensemble[i] = preds
+    # ensemble["prediction"] = ensemble.rank(pct=True).mean(axis=1)
+    # ensemble.index = live_features.index
+    # submission = ensemble[["prediction"]]
     return submission
 
 

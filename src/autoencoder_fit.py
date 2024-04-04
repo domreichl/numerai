@@ -4,6 +4,7 @@ import tensorflow as tf
 from tensorflow import keras
 
 from utils.config import Config
+from utils.data import get_split_eras
 from models.autoencoder import Autoencoder
 
 
@@ -28,20 +29,18 @@ def build_dataset(data_paths, batch_size, shuffle=True):
     return dataset
 
 
-cfg = Config()
-data_dir = str(cfg.data_dir / "numpy/train")
-eras = list(range(1, 984))
-split = int(len(eras) * 0.9)
-train_data_paths = [data_dir + f"/era_{str(era).zfill(4)}.npy" for era in eras[:split]]
-val_data_paths = [data_dir + f"/era_{str(era).zfill(4)}.npy" for era in eras[split:]]
+cfg = Config(feature_set="all")
+train_eras, test_eras = get_split_eras(cfg.data_dir, cfg.skip_n_eras)
+data_dir = str(cfg.data_dir / "numpy")
+train_data_paths = [data_dir + f"/era_{era}.npy" for era in train_eras]
+val_data_paths = [data_dir + f"/era_{era}.npy" for era in test_eras]
 
 epochs = 100
-depth = "deepest"
 batch_size = 512
 latent_space_size = 128
 outfile = cfg.results_dir / "autoenc/training.csv"
 
-model = Autoencoder(len(cfg.features), latent_space_size, depth)
+model = Autoencoder(len(cfg.features), latent_space_size)
 model.compile(optimizer="adam", loss="mse")
 history = model.fit(
     epochs=epochs,
@@ -58,14 +57,13 @@ history = model.fit(
 )
 model.save(
     cfg.models_dir
-    / f"autoencoders/{cfg.feature_set}/{depth}_{latent_space_size}_bs{batch_size}"
+    / f"autoencoders/{cfg.feature_set}_{latent_space_size}_bs{batch_size}"
 )
 loss = history.history["loss"]
 val_loss = history.history["val_loss"]
 df = pd.DataFrame(
     {
         "features": cfg.feature_set,
-        "depth": depth,
         "latent_space_size": latent_space_size,
         "batch_size": batch_size,
         "max_epochs": epochs,
@@ -74,6 +72,8 @@ df = pd.DataFrame(
         "min_mse": round(np.min(loss), 4),
         "avg_val_mse": round(np.mean(val_loss), 4),
         "min_val_mse": round(np.min(val_loss), 4),
+        "train_eras": f"{train_eras[0]}-{train_eras[-1]}",
+        "test_eras": f"{test_eras[0]}-{test_eras[-1]}",
     },
     index=[0],
 )

@@ -5,7 +5,7 @@ from pathlib import Path
 from numerai_tools.scoring import numerai_corr, correlation_contribution
 
 
-def evaluate_predictions(y: pd.DataFrame) -> pd.DataFrame:
+def evaluate_predictions(y: pd.DataFrame) -> dict:
     per_era_corr = y.groupby("era").apply(
         lambda era: numerai_corr(era[["prediction"]], era["target"])
     )
@@ -28,6 +28,7 @@ def evaluate_predictions(y: pd.DataFrame) -> pd.DataFrame:
         .max()
         .iloc[0]
     )
+    score = 0.5 * corr_mean + 2.0 * mmc_mean
     metrics = {
         "pred_std": y["prediction"].std(),
         "corr_mean": corr_mean,
@@ -38,10 +39,10 @@ def evaluate_predictions(y: pd.DataFrame) -> pd.DataFrame:
         "mmc_std": mmc_std,
         "mmc_sharpe": mmc_mean / mmc_std,
         "mmc_max_drawdown": mmc_max_drawdown,
+        "score": score,
     }
-    metrics = pd.DataFrame(
-        {k: round(float(v), 5) for k, v in metrics.items()}, index=[0]
-    )
+    metrics = {k: round(float(v), 5) for k, v in metrics.items()}
+    # metrics = pd.DataFrame(metrics, index=[0])
     return metrics
 
 

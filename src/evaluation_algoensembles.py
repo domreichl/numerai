@@ -12,11 +12,11 @@ ensembles = {
     "top4_targets": ["cyrus", "xerxes", "caroline", "echo"],
 }
 
-name = "top4_targets"
+name = "main_target"  # _targets"
 ensemble = ensembles[name]
 
-algo_ensemble = ["lightgbm", "xgboost", "catboost", "hgboost"]
-algo_tokens = ["lgb", "xgb", "cb", "hgb"]
+algo_ensemble = ["lightgbm", "catboost"]  # "xgboost", "hgboost"]
+algo_tokens = ["lgb", "cb"]  # "xgb", "hgb"]
 
 preds_lst = []
 for algo, token in zip(algo_ensemble, algo_tokens):
@@ -78,6 +78,7 @@ results = pd.concat(current_results).assign(
     selected_bins="-".join([str(idx) for idx in cfg.selected_bins_idx]),
     data_version=cfg.data_version,
 )
+
 outfile = cfg.results_dir / "evaluation_algoensembles.csv"
 if outfile.exists():
     results = pd.concat([pd.read_csv(outfile), results])

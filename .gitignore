@@ -1,6 +1,8 @@
+v4.3
 __pycache__
 .ipynb_checkpoints
+catboost_info
+mlruns
+models
 *.egg-info
-v4.3
 *.parquet
-catboost_info/

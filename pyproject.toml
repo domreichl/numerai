@@ -16,10 +16,11 @@ dependencies = [
     "lightgbm",
     "xgboost",
     "scikit-learn",
-    "cloudpickle",
+    "cloudpickle==2.2.1",
     "ipykernel",
     "optuna",
     "seaborn",
-    "tensorflow-cpu",
+    "tensorflow-cpu==2.13.0",
     "catboost",
+    "mlflow",
 ]

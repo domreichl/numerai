@@ -8,44 +8,36 @@ data_files:
   - validation_benchmark_models.parquet
   - live_int8.parquet
   - live_benchmark_models.parquet
-era_bins: 6
-selected_bins_idx:
- - 2
- - 3
- - 4
- - 5
-algorithm: lightgbm #catboost
+skip_n_eras: 300
+main_target: target_cyrus_v4_20
 feature_set: shatteredx
-targets:
+model_type: lightgbm
+target_ensemble:
   - cyrus
-  - xerxes
-  - caroline
-  - echo
-  - tyler
-  - victor
-  - ralph
-  - waldo
-  - sam
-  - alpha
-  - bravo
-  - charlie
-  - delta
-  - jerome
-  - ben
-  - jeremy
-  - teager
-  - agnes
-  - claudia
-  - rowan
-base_params:
+  # - xerxes
+  # - caroline
+  # - echo
+  # - tyler
+  # - victor
+  # - ralph
+  # - waldo
+  # - sam
+  # - alpha
+  # - bravo
+  # - charlie
+  # - delta
+  # - jerome
+  # - ben
+  # - jeremy
+  # - teager
+  # - agnes
+  # - claudia
+  # - rowan
+hparams:
   lightgbm:
-    n_estimators: 500
+    n_estimators: 15000
     max_depth: 5
-    num_leaves: 31
+    num_leaves: 21
     learning_rate: 0.01
     colsample_bytree: 0.1
     min_child_samples: 200
-  catboost:
-    iterations: 350
-    depth: 5
-    learning_rate: 0.05
