@@ -1,3 +1,0 @@
-pred_std,corr_mean,corr_std,corr_sharpe,corr_max_drawdown,mmc_mean,mmc_std,mmc_sharpe,mmc_max_drawdown,depth,features,batch_size
-0.17132,0.00816,0.0178,0.45829,0.20433,0.00203,0.01148,0.17654,0.12838,deep,128,512
-0.16447,0.01182,0.01547,0.76422,0.0535,0.00591,0.01061,0.55697,0.08877,deepest,128,512
